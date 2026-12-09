@@ -3,38 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4a3820">
+<meta name="theme-color" content="#7d6529">
 <title>TOW Small Group Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1e6;--card:#fff;--ink:#1d2a3a;--muted:#6b7280;--line:#e8dcc4;--navy:#4a3820;--navy2:#7a5f2c;--gold:#b8923a;--green:#2e7d5b;--red:#b23b3b;--amber:#b7791f;--r:14px}
+:root{--bg:#f8f5ee;--card:#fff;--ink:#2d2a24;--muted:#7d776a;--line:#ece4d2;--navy:#7d6529;--navy2:#9e8339;--gold:#b89a4a;--hdr:#8a7130;--green:#2e7d5b;--red:#b23b3b;--amber:#b7791f;--r:14px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.5 Poppins,Calibri,"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#3d2e18,#5a4424);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
-header .emb{width:28px;height:40px;object-fit:contain;flex:none}
+header{background:var(--hdr);color:#fff;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+header .emb{width:26px;height:38px;object-fit:contain;flex:none;filter:brightness(0) invert(1);opacity:.95}
 header .brand{flex:1;min-width:0}
 header .t1{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;opacity:.75}
-header .t2{font-weight:700;font-size:16px;line-height:1.2}
+header .t2{font-weight:600;font-size:17px;line-height:1.25}
 header .t3{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;flex:none}
-main{max-width:820px;margin:0 auto;padding:14px 14px 100px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav .in{display:flex;max-width:820px;width:100%}
-nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:11.5px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
-nav button svg{width:22px;height:22px}
-nav button.on{color:var(--navy);font-weight:700}
-nav .dot{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:12px}
-.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:6px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;box-shadow:0 1px 3px rgba(60,45,10,.04)}
+nav .in{display:flex;max-width:860px;width:100%;overflow-x:auto;scrollbar-width:none;padding:0 8px}nav .in::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;border:0;background:none;padding:12px 12px 11px;font-size:13px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;border-bottom:2.5px solid transparent;white-space:nowrap}
+nav button svg{width:17px;height:17px}
+nav button.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy2)}
+nav .dot{background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:0 6px;line-height:16px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(60,45,10,.03)}
+.card h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+h2{font-weight:600}.pagetitle{font-size:18px;font-weight:600;margin:2px 2px 12px;color:var(--ink)}
 .sec{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--navy);margin:16px 2px 8px}
 .muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2>div{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+label{display:block;font-size:12.5px;font-weight:500;margin:10px 0 4px;color:#4a463d}
 input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d9cbae;border-radius:10px;background:#fff;min-height:42px}
 textarea{min-height:64px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:500;cursor:pointer;text-decoration:none;min-height:44px}
 .btn.block{width:100%;margin-top:12px}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
 .btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.sm{padding:7px 12px;font-size:13px;min-height:36px}
 .btn:disabled{opacity:.55}
@@ -57,7 +60,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:linear-gradient(135deg,#4a3820,#7a5f2c);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
+.kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:var(--hdr);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px 12px;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s;user-select:none}
+.stat .v{font-size:24px;font-weight:500;color:var(--navy);line-height:1.2}.stat .l{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.stat.on{border-color:var(--navy2);box-shadow:0 0 0 2px rgba(158,131,57,.18)}.stat.bad .v{color:var(--red)}.stat.warn .v{color:var(--amber)}
+.detail{border-color:var(--navy2)}.detail .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.detail .dh b{font-size:15px;font-weight:600}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{font-weight:500;color:var(--muted);font-size:11.5px;text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}table.mini th:first-child,table.mini td:first-child{text-align:left}table.mini td{padding:7px 4px;border-bottom:1px solid #f2ecdf;text-align:right}table.mini tr.tot td{font-weight:600;border-bottom:0}
 .bars{display:flex;align-items:flex-end;gap:6px;height:90px;border-bottom:1px solid var(--line);margin-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bars i{display:block;width:70%;max-width:26px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
@@ -75,13 +85,13 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
 .st-ok{color:var(--green)}.st-bad{color:var(--red)}.st-wait{color:var(--amber)}
 .thread{border-left:3px solid var(--line);margin:8px 0 0 4px;padding-left:10px}
 .thread .m{margin:0 0 8px;font-size:13px}.thread .m b{font-size:12.5px}
-.per{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.per select{width:auto;flex:1;min-width:90px}
+.per{display:flex;gap:6px;margin-bottom:10px}.per select{width:auto;flex:1;min-width:0;padding:8px 6px;font-size:13px;min-height:38px}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(20,28,40,.45);display:flex;align-items:flex-end;justify-content:center}
 .modal .sheet{background:#fff;width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
 @media(min-width:640px){.modal{align-items:center}.modal .sheet{border-radius:18px}}
 .sheet h2{margin:0 0 6px;font-size:18px}
 .row-end{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2a3a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d2a3a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}#toast.err{background:var(--red)}
 .center{max-width:420px;margin:7vh auto;padding:0 18px;text-align:center}
 .center .logo{width:250px;max-width:80%;margin:0 auto 14px;display:block}
@@ -97,10 +107,10 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
  #print{display:block}
  body{background:#fff}
 }
-.p-doc{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
-.p-doc h1{font-size:16px;margin:0;color:#4a3820}.p-doc h2{font-size:12.5px;color:#4a3820;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #b8923a}
-.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #4a3820;padding-bottom:8px;margin-bottom:8px}
-.p-t{width:100%;border-collapse:collapse}.p-t th{background:#4a3820;color:#fff;text-align:left;padding:4px 5px;font-size:10px}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
+.p-doc{font-family:Poppins,Calibri,Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
+.p-doc h1{font-size:16px;margin:0;color:#7d6529}.p-doc h2{font-size:12.5px;color:#7d6529;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #9e8339}
+.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7d6529;padding-bottom:8px;margin-bottom:8px}
+.p-t{width:100%;border-collapse:collapse}.p-t th{background:#7d6529;color:#fff;text-align:left;padding:4px 5px;font-size:10px}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
 .p-t .n{text-align:right}.p-m{color:#6b7280;font-size:10px}
 .p-g th,.p-g td{text-align:center}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f5eedf}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
 .p-sig{display:flex;gap:30px;margin-top:28px}.p-sig div{flex:1;border-top:1px solid #1d2a3a;padding-top:4px;font-size:10.5px}
@@ -109,8 +119,8 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
 </head>
 <body>
 <header id="hdr" class="hidden"></header>
-<main id="app"></main>
 <nav id="nav" class="hidden"></nav>
+<main id="app"></main>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
 <div id="print"></div>
@@ -129,7 +139,7 @@ const EMBLEM = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAACnCAMAAADt0m
 const T={
 en:{church:'Tabernacle of Worship',app:'Small Group Management',
  report:'Report',history:'History',schedule:'Schedule',members:'Members',fund:'Pool Fund',
- check:'To check',queries:'Queries',done:'Received',dash:'Dashboard',grid:'Attendance',newcomers:'Newcomers',manage:'Manage',schedules:'Schedules',
+ check:'To check',queries:'Queries',done:'Received',dash:'Dashboard',grid:'Coordinators',reportTitle:'Attendance and Offering Collection Report',svc_ALL:'All services',svc_EN:'English service',svc_CH:'Chinese service',newcomers:'Newcomers',manage:'Manage',schedules:'Schedules',
  ADMIN:'Admin',ACCOUNTS:'Accounts',COORD:'SG Coordinator',LEADER:'SG Leaders',EN:'English',CH:'Chinese',ALL:'All',
  loading:'Loading…',badLink:'This link is not valid or has been replaced. Please ask the church office for your current link.',noKey:'Please open the link that was sent to you.',
  retry:'Try again',offline:'Showing saved data – cannot reach the server.',
@@ -165,7 +175,7 @@ en:{church:'Tabernacle of Worship',app:'Small Group Management',
  // coordinator / admin
  period:'Period',pM:'Month',pQ:'Quarter',pH:'Half-year',pY:'Year',
  k_groups:'Small groups',k_meetings:'Meetings held',k_attend:'Total attendance',k_avg:'Average per meeting',k_visitors:'Visitors',k_offer:'Offering reported',k_recv:'Received (closed)',k_open:'Open queries',k_nc:'Newcomers to assign',
- notReported:'No report yet this month',attTrend:'Attendance by month',savePdf:'Save as PDF',m1:'1st',m2:'2nd',m3:'3rd',
+ notReported:'No report yet this month',attTrend:'Attendance by month',savePdf:'Save as PDF',m1:'1st Meeting',m2:'2nd Meeting',m3:'3rd Meeting',
  addNote:'Add a note',noQueries:'No open queries – everything is settled. ✓',
  nc_NEW:'New',nc_ASSIGNED:'Assigned',nc_JOINED:'Joined',nc_NOT_JOINING:'Not joining',assign:'Assign to SG',chooseSG:'Choose small group',prefSG:'Wants',suggest:'Please suggest',
  area:'Area',service:'Service',referredBy:'Referred by',notes:'Notes',backToNew:'Back to new',
@@ -181,7 +191,7 @@ en:{church:'Tabernacle of Worship',app:'Small Group Management',
  backups:'Backups',bk_on:'Weekly backup is ON',bk_onSub:'Every Sunday about 2am, a full copy of the Google Sheet is saved to Drive (TOW SG Management Backups). Copies older than 2 months are deleted automatically.',bk_off:'Weekly backup is OFF',bk_offSub:'Turn it on so a full copy of all reports, members, schedules and newcomers is saved every week.',bk_turnOn:'Turn on weekly backup',bk_turnOff:'Turn off weekly backup',bk_now:'Back up now',bk_last:'Last backup',bk_none:'No backup yet',bk_folder:'Open backup folder',open:'Open',openSheet:'Open the Google Sheet',bk_note:'Backup way in: if GitHub is ever down, the Apps Script /exec link with the same ?k=… opens this same app.',bk_scope:'If this is a permission error: open the Google Sheet and use the menu SG Management ▸ Turn ON weekly backup once.'},
 zh:{church:'敬拜堂',app:'小组管理',
  report:'报告',history:'记录',schedule:'聚会表',members:'组员',fund:'共同基金',
- check:'待核对',queries:'查询',done:'已收',dash:'总览',grid:'出席表',newcomers:'新朋友',manage:'管理',schedules:'聚会表',
+ check:'待核对',queries:'查询',done:'已收',dash:'总览',grid:'小组协调',reportTitle:'出席与奉献收集报告',svc_ALL:'全部聚会',svc_EN:'英文堂',svc_CH:'中文堂',newcomers:'新朋友',manage:'管理',schedules:'聚会表',
  ADMIN:'管理员',ACCOUNTS:'财务',COORD:'小组协调',LEADER:'小组长',EN:'英文',CH:'中文',ALL:'全部',
  loading:'加载中…',badLink:'此链接无效或已被更换。请向教会办公室索取最新链接。',noKey:'请打开发给您的链接。',
  retry:'重试',offline:'显示已保存的资料 – 无法连接服务器。',
@@ -211,7 +221,7 @@ zh:{church:'敬拜堂',app:'小组管理',
  nothingToCheck:'没有待核对的项目。',waitLeader:'等待小组长',needsYou:'需要您处理',
  period:'期间',pM:'月',pQ:'季度',pH:'半年',pY:'全年',
  k_groups:'小组',k_meetings:'聚会次数',k_attend:'总出席',k_avg:'每次平均',k_visitors:'访客',k_offer:'报告奉献',k_recv:'已收（结案）',k_open:'未解决疑问',k_nc:'待分配新朋友',
- notReported:'本月尚未报告',attTrend:'每月出席',savePdf:'保存为 PDF',m1:'第1次',m2:'第2次',m3:'第3次',
+ notReported:'本月尚未报告',attTrend:'每月出席',savePdf:'保存为 PDF',m1:'第1次聚会',m2:'第2次聚会',m3:'第3次聚会',
  addNote:'加备注',noQueries:'没有未解决的疑问 – 全部已结清。✓',
  nc_NEW:'新',nc_ASSIGNED:'已分配',nc_JOINED:'已加入',nc_NOT_JOINING:'不加入',assign:'分配小组',chooseSG:'选择小组',prefSG:'希望',suggest:'请推荐',
  area:'地区',service:'聚会',referredBy:'介绍人',notes:'备注',backToNew:'改回新',
@@ -285,7 +295,7 @@ function perMonths(){const p=S.per,y=p.y;let a=[];if(p.type==='M')a=[p.n];else i
 function perLabel(){const p=S.per;if(p.type==='Y')return String(p.y);if(p.type==='M')return mLong(p.y+'-'+pad(p.n));if(p.type==='Q')return 'Q'+p.n+' '+p.y;return (S.lang==='zh'?(p.n===1?'上半年 ':'下半年 '):(p.n===1?'Jan–Jun ':'Jul–Dec '))+p.y;}
 function perPicker(){perInit();const p=S.per,y0=new Date().getFullYear();
  const opts=p.type==='M'?[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>[m,mName(p.y+'-'+pad(m))]):p.type==='Q'?[1,2,3,4].map(q=>[q,'Q'+q]):p.type==='H'?[[1,S.lang==='zh'?'上半年':'Jan–Jun'],[2,S.lang==='zh'?'下半年':'Jul–Dec']]:[];
- return '<div class="per"><select onchange="S.per.type=this.value;S.per.n=1;render()">'+['M','Q','H','Y'].map(k=>'<option value="'+k+'"'+(p.type===k?' selected':'')+'>'+t('p'+k)+'</option>').join('')+'</select>'+
+ return '<div class="per">'+langFilterUI()+'<select onchange="S.per.type=this.value;S.per.n=1;render()">'+['M','Q','H','Y'].map(k=>'<option value="'+k+'"'+(p.type===k?' selected':'')+'>'+t('p'+k)+'</option>').join('')+'</select>'+
  (opts.length?'<select onchange="S.per.n=+this.value;render()">'+opts.map(o=>'<option value="'+o[0]+'"'+(p.n===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>':'')+
  '<select onchange="S.per.y=+this.value;render()">'+[y0-2,y0-1,y0,y0+1].map(y=>'<option'+(p.y===y?' selected':'')+'>'+y+'</option>').join('')+'</select></div>';}
 const repOf=gid=>S.d.reports.filter(r=>r.GroupID===gid);
@@ -293,13 +303,14 @@ function slotIndex(r){const same=S.d.reports.filter(x=>x.GroupID===r.GroupID&&St
 const reasonTxt=r=>r.Kind==='NONE'?(t('r_'+(r.NoMeetingReason||'nosg').split('|')[0])+((r.NoMeetingReason||'').split('|')[1]?': '+(r.NoMeetingReason||'').split('|')[1]:'')):'';
 
 /* ---------------- Render shell ---------------- */
-const TABS={LEADER:['report','history','schedule','members','fund'],ACCOUNTS:['check','queries','done'],COORD:['dash','grid','queries','newcomers','schedules'],ADMIN:['dash','grid','queries','newcomers','manage']};
+const TABS={LEADER:['report','history','schedule','members','fund'],ACCOUNTS:['check','queries','done'],COORD:['dash','grid','schedules'],ADMIN:['dash','grid','manage']};
 function showCenter(msg,retry){document.getElementById('hdr').classList.add('hidden');document.getElementById('nav').classList.add('hidden');
  document.getElementById('app').innerHTML='<div class="center"><img class="logo" src="'+LOGO+'" alt="Tabernacle of Worship"><h2 style="margin:0 0 8px">'+t('app')+'</h2><p class="muted">'+esc(msg)+'</p>'+(retry?'<button class="btn" onclick="refresh()">'+t('retry')+'</button>':'')+'</div>';}
 function subtitle(){const d=S.d;if(d.role==='LEADER')return gName(d.scope)+' · '+t('LEADER');if(d.role==='COORD')return t('COORD')+' · '+t(d.scope);return t(d.role);}
 function badge(tab){const d=S.d;if(tab==='queries'){const n=d.reports.filter(r=>d.role==='ACCOUNTS'?r.Status==='RESPONDED':(r.Status==='ESCALATED'||r.Status==='RESPONDED')).length;return n;}
  if(tab==='check')return d.reports.filter(r=>r.Status==='PENDING').length;if(tab==='newcomers')return (d.newcomers||[]).filter(n=>n.Status==='NEW').length;
- if(tab==='history')return d.reports.filter(r=>r.Status==='ESCALATED').length;return 0;}
+ if(tab==='history')return d.reports.filter(r=>r.Status==='ESCALATED').length;
+ if(tab==='dash')return d.reports.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED').length+(d.newcomers||[]).filter(n=>n.Status==='NEW').length;return 0;}
 function render(){
  const d=S.d;if(!d)return;
  const tabs=TABS[d.role];if(tabs.indexOf(S.tab)<0)S.tab=tabs[0];
@@ -453,11 +464,11 @@ function acctModal(id,action){const r=S.d.reports.find(x=>x.ReportID===id);
 async function doAcct(id,action,btn){const nm=val('an');setMyName(nm);busy(btn,1);try{await api('acctAction',id,action,val('aa'),val('ar'),nm);closeModal();toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
 function vCheck(){const l=S.d.reports.filter(r=>r.Status==='PENDING').sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
  return '<div class="card"><div class="list">'+(l.length?l.map(acctCard).join(''):'<div class="muted small">'+t('nothingToCheck')+'</div>')+'</div></div>';}
-function vQueries(){
- const l=S.d.reports.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED').sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
+function vQueries(list){
+ const inDash=!!list;const l=(list||S.d.reports.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED')).slice().sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
  if(!l.length)return '<div class="okbox">'+t('noQueries')+'</div>';
  const need=l.filter(r=>r.Status==='RESPONDED'),wait=l.filter(r=>r.Status==='ESCALATED');
- const blk=(title,arr)=>arr.length?'<div class="sec">'+title+' ('+arr.length+')</div><div class="card"><div class="list">'+arr.map(r=>{const last=(r.Thread||[]).slice(-1)[0]||{};return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+'</div><div class="s">'+fmtDate(r.MeetingDate)+' · '+t('reported')+' '+rm(r.Offering)+' · '+t('received')+' '+rm(r.AcctAmount)+'</div><div class="s">“'+esc(last.note||(last.option?t('o_'+last.option):''))+'”</div></div><div class="right">'+stChip(r.Status)+'</div></div>';}).join('')+'</div></div>':'';
+ const blk=(title,arr)=>arr.length?'<div class="sec">'+title+' ('+arr.length+')</div><div class="'+(inDash?'':'card')+'"><div class="list">'+arr.map(r=>{const last=(r.Thread||[]).slice(-1)[0]||{};return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+'</div><div class="s">'+fmtDate(r.MeetingDate)+' · '+t('reported')+' '+rm(r.Offering)+' · '+t('received')+' '+rm(r.AcctAmount)+'</div><div class="s">“'+esc(last.note||(last.option?t('o_'+last.option):''))+'”</div></div><div class="right">'+stChip(r.Status)+'</div></div>';}).join('')+'</div></div>':'';
  return blk(S.d.role==='ACCOUNTS'?t('needsYou'):t('st_RESPONDED'),need)+blk(t('waitLeader'),wait);
 }
 function vDone(){perInit();const ms=perMonths();const l=S.d.reports.filter(r=>r.Status==='CLOSED'&&ms.indexOf(String(r.MeetingDate).slice(0,7))>-1).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
@@ -466,28 +477,48 @@ function vDone(){perInit();const ms=perMonths();const l=S.d.reports.filter(r=>r.
  '<button class="btn ghost block" style="margin:0 0 12px" onclick="printReceived()">'+t('savePdf')+'</button><div class="card"><div class="list">'+(l.length?l.map(acctCard).join(''):'<div class="muted small">'+t('noReports')+'</div>')+'</div></div>';}
 
 /* ======================= COORDINATOR / ADMIN ======================= */
-function langFilterUI(){if(S.d.role!=='ADMIN'&&!(S.d.role==='COORD'&&S.d.scope==='ALL'))return '';const v=S.sub.lf||'ALL';return '<div class="seg">'+['ALL','EN','CH'].map(k=>'<button class="'+(v===k?'on':'')+'" onclick="S.sub.lf=\''+k+'\';render()">'+t(k)+'</button>').join('')+'</div>';}
+function langFilterUI(){if(!S.d||(S.d.role!=='ADMIN'&&!(S.d.role==='COORD'&&S.d.scope==='ALL')))return '';const v=S.sub.lf||'ALL';return '<select onchange="S.sub.lf=this.value;render()">'+['ALL','EN','CH'].map(k=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+t('svc_'+k)+'</option>').join('')+'</select>';}
 function scopedGroups(){const v=S.sub.lf||'ALL';return S.d.groups.filter(g=>String(g.Active).toUpperCase()!=='FALSE'&&g.Active!==false&&(v==='ALL'||g.Service===v)).sort((a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||(a.Sort-b.Sort));}
 function periodData(){const ms=perMonths(),gs=scopedGroups(),ids=gs.map(g=>g.GroupID);const rs=S.d.reports.filter(r=>ids.indexOf(r.GroupID)>-1&&ms.indexOf(String(r.MeetingDate).slice(0,7))>-1);return {ms,gs,rs};}
 function vDash(){
  perInit();const {ms,gs,rs}=periodData();const meet=rs.filter(r=>r.Kind!=='NONE');
  const att=meet.reduce((s,r)=>s+Number(r.Total||0),0),vis=meet.reduce((s,r)=>s+Number(r.VisitorCount||0),0),off=rs.reduce((s,r)=>s+Number(r.Offering||0),0),recv=rs.filter(r=>r.Status==='CLOSED').reduce((s,r)=>s+Number(r.AcctAmount||r.Offering||0),0);
- const open=rs.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED').length,ncw=(S.d.newcomers||[]).filter(n=>n.Status==='NEW').length;
- const k=(l,v,hl)=>'<div class="kpi'+(hl?' hl':'')+'"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>';
- let h=langFilterUI()+perPicker()+'<div class="kpis">'+k(t('k_attend'),att,1)+k(t('k_meetings'),meet.length)+k(t('k_avg'),meet.length?Math.round(att/meet.length*10)/10:0)+k(t('k_visitors'),vis)+k(t('k_offer'),rm(off))+k(t('k_recv'),rm(recv))+
-  '<div class="kpi" onclick="go(\'queries\')" style="cursor:pointer"><div class="l">'+t('k_open')+'</div><div class="v'+(open?' st-bad':'')+'">'+open+'</div></div><div class="kpi" onclick="go(\'newcomers\')" style="cursor:pointer"><div class="l">'+t('k_nc')+'</div><div class="v'+(ncw?' st-wait':'')+'">'+ncw+'</div></div></div>';
- const mx=Math.max(1,...ms.map(m=>meet.filter(r=>r.MeetingDate.slice(0,7)===m).reduce((s,r)=>s+Number(r.Total||0),0)));
- h+='<div class="card"><h3>'+t('attTrend')+'</h3><div class="bars">'+ms.map(m=>{const v=meet.filter(r=>r.MeetingDate.slice(0,7)===m).reduce((s,r)=>s+Number(r.Total||0),0);return '<div class="b"><b>'+(v||'')+'</b><i style="height:'+Math.round(v/mx*70)+'px"></i><small>'+mName(m)+'</small></div>';}).join('')+'</div></div>';
+ const ids=gs.map(g=>g.GroupID),openL=S.d.reports.filter(r=>ids.indexOf(r.GroupID)>-1&&(r.Status==='ESCALATED'||r.Status==='RESPONDED'));
+ const v=S.sub.lf||'ALL',ncs=(S.d.newcomers||[]).filter(n=>v==='ALL'||n.Service===v),ncw=ncs.filter(n=>n.Status==='NEW').length;
  const cm=todayStr().slice(0,7),miss=gs.filter(g=>!S.d.reports.some(r=>r.GroupID===g.GroupID&&r.MeetingDate.slice(0,7)===cm));
- h+='<div class="card"><h3>'+t('notReported')+' · '+mLong(cm)+' <span class="chip '+(miss.length?'warn':'ok')+'" style="margin-left:auto">'+miss.length+'</span></h3>'+(miss.length?miss.map(g=>'<span class="chip grey" style="margin:0 4px 6px 0">'+esc(g.Name)+'</span>').join(''):'✓')+'</div>';
- h+='<div class="card"><h3>'+t('sgs')+'</h3><div class="list">'+gs.map(g=>{const r=rs.filter(x=>x.GroupID===g.GroupID&&x.Kind!=='NONE');const a=r.reduce((s,x)=>s+Number(x.Total||0),0);return '<div class="it" style="cursor:default"><div class="main"><div class="t">'+esc(g.Name)+'</div><div class="s">'+esc(g.Leaders)+(S.d.memberCounts&&S.d.memberCounts[g.GroupID]?' · '+t('members')+' '+S.d.memberCounts[g.GroupID]:'')+'</div></div><div class="right"><b>'+r.length+'</b> <span class="tiny muted">×</span> · '+(r.length?Math.round(a/r.length):0)+' <span class="tiny muted">avg</span></div></div>';}).join('')+'</div></div>';
+ const dk=S.sub.dk||'attend';
+ const box=(k,val,lab,cls)=>'<div class="stat'+(dk===k?' on':'')+(cls?' '+cls:'')+'" onclick="S.sub.dk=\''+k+'\';render();setTimeout(()=>{const d=document.getElementById(\'dt\');d&&d.scrollIntoView({behavior:\'smooth\',block:\'start\'})},30)"><div class="v">'+val+'</div><div class="l">'+lab+'</div></div>';
+ let h='<div class="pagetitle">'+t('dash')+' · '+perLabel()+'</div>'+perPicker()+'<div class="stats">'+
+  box('attend',att,t('k_attend'))+box('meetings',meet.length,t('k_meetings'))+box('avg',meet.length?Math.round(att/meet.length*10)/10:0,t('k_avg'))+
+  box('visitors',vis,t('k_visitors'))+box('offer',rm(off),t('k_offer'))+box('recv',rm(recv),t('k_recv'))+
+  box('open',openL.length,t('k_open'),openL.length?'bad':'')+box('nc',ncw,t('k_nc'),ncw?'warn':'')+box('missing',miss.length,t('notReported'),miss.length?'warn':'')+'</div>';
+ const perSG=key=>gs.map(g=>{const r=rs.filter(x=>x.GroupID===g.GroupID);const m=r.filter(x=>x.Kind!=='NONE');const a=m.reduce((s,x)=>s+Number(x.Total||0),0);
+  return {g:g,n:m.length,a:a,avg:m.length?Math.round(a/m.length*10)/10:0,v:m.reduce((s,x)=>s+Number(x.VisitorCount||0),0),o:r.reduce((s,x)=>s+Number(x.Offering||0),0),rc:r.filter(x=>x.Status==='CLOSED').reduce((s,x)=>s+Number(x.AcctAmount||x.Offering||0),0)};});
+ const tbl=(heads,rows,tot)=>'<table class="mini"><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.join('')+(tot||'')+'</table>';
+ const sgCell=g=>'<td>'+esc(g.Name)+(v==='ALL'?' <span class="tiny muted">'+t(g.Service)+'</span>':'')+'</td>';
+ let body='',title='';
+ if(dk==='attend'||dk==='avg'){title=dk==='attend'?t('k_attend'):t('k_avg');
+  const mx=Math.max(1,...ms.map(m=>meet.filter(r=>r.MeetingDate.slice(0,7)===m).reduce((s,r)=>s+Number(r.Total||0),0)));
+  body='<div class="bars" style="margin-bottom:14px">'+ms.map(m=>{const x=meet.filter(r=>r.MeetingDate.slice(0,7)===m).reduce((s,r)=>s+Number(r.Total||0),0);return '<div class="b"><b>'+(x||'')+'</b><i style="height:'+Math.round(x/mx*70)+'px"></i><small>'+mName(m)+'</small></div>';}).join('')+'</div>';
+  const L=perSG().sort((a,b)=>dk==='avg'?b.avg-a.avg:0);
+  body+=tbl([t('sgs'),t('k_meetings'),t('total'),t('k_avg')],L.map(x=>'<tr>'+sgCell(x.g)+'<td>'+x.n+'</td><td>'+x.a+'</td><td>'+x.avg+'</td></tr>'),'<tr class="tot"><td>'+t('total')+'</td><td>'+meet.length+'</td><td>'+att+'</td><td>'+(meet.length?Math.round(att/meet.length*10)/10:0)+'</td></tr>');}
+ else if(dk==='meetings'){title=t('k_meetings');const L=rs.slice().sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
+  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+'</div><div class="s">'+fmtDate(r.MeetingDate)+' · '+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total)+'</div></div><div class="right">'+(r.Kind==='NONE'?'':'<div>'+rm(r.Offering)+'</div>')+stChip(r.Status)+'</div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
+ else if(dk==='visitors'){title=t('k_visitors');const L=meet.filter(r=>Number(r.VisitorCount)>0).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
+  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+' · '+fmtDate(r.MeetingDate)+'</div><div class="s">'+((r.Visitors||[]).length?r.Visitors.map(esc).join(', '):r.VisitorCount+' '+t('visitorsCount'))+'</div></div><div class="right"><b>'+r.VisitorCount+'</b></div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
+ else if(dk==='offer'||dk==='recv'){title=dk==='offer'?t('k_offer'):t('k_recv');const L=perSG();
+  body=tbl([t('sgs'),t('reported'),t('received'),''],L.map(x=>'<tr>'+sgCell(x.g)+'<td>'+rm(x.o)+'</td><td>'+rm(x.rc)+'</td><td>'+(x.o>x.rc?'<span class="st-wait">•</span>':'<span class="st-ok">✓</span>')+'</td></tr>'),'<tr class="tot"><td>'+t('total')+'</td><td>'+rm(off)+'</td><td>'+rm(recv)+'</td><td></td></tr>');}
+ else if(dk==='open'){title=t('k_open');body=openL.length?vQueries(openL):'<div class="okbox" style="margin:0">'+t('noQueries')+'</div>';}
+ else if(dk==='nc'){title=t('newcomers');body=vNewcomers(ncs);}
+ else if(dk==='missing'){title=t('notReported')+' · '+mLong(cm);body=miss.length?'<div class="list">'+miss.map(g=>'<div class="it" style="cursor:default"><div class="main"><div class="t">'+esc(g.Name)+'</div><div class="s">'+esc(g.Leaders)+'</div></div></div>').join('')+'</div>':'<div class="okbox" style="margin:0">✓</div>';}
+ h+='<div class="card detail" id="dt"><div class="dh"><b>'+title+'</b></div>'+body+'</div>';
  return h;
 }
 function gridCell(r){if(!r)return '<td class="muted">–</td><td></td>';if(r.Kind==='NONE')return '<td colspan="2" class="none">'+esc(reasonTxt(r))+'</td>';
  const st=r.Status==='CLOSED'?'<span class="st-ok">✓</span>':(r.Status==='ESCALATED'||r.Status==='RESPONDED')?'<span class="st-bad">!</span>':r.Status==='PENDING'?'<span class="st-wait">•</span>':'';
  return '<td onclick="openReport(\''+r.ReportID+'\')" style="cursor:pointer">'+r.Total+'</td><td class="rm" onclick="openReport(\''+r.ReportID+'\')" style="cursor:pointer">'+(Number(r.Offering)?Number(r.Offering).toFixed(0):'–')+' '+st+'</td>';}
-function gridHTML(forPrint){
- const {ms,gs,rs}=periodData();
+function gridHTML(forPrint,only){
+ let {ms,gs,rs}=periodData();if(only)ms=only;
  let h='<table class="'+(forPrint?'p-t p-g':'grid')+'"><tr><th class="sg" rowspan="2">'+t('sgs')+'</th>'+ms.map(m=>'<th colspan="4">'+mName(m)+'</th>').join('')+'</tr><tr>'+ms.map(()=>'<th colspan="2">'+t('m1')+'</th><th colspan="2">'+t('m2')+'</th>').join('')+'</tr>';
  const totA={},totO={};
  gs.forEach(g=>{h+='<tr><td class="sg">'+esc(g.Name)+(forPrint?'<div class="p-m">'+esc(g.Leaders)+'</div>':'')+'</td>';ms.forEach(m=>{const l=rs.filter(r=>r.GroupID===g.GroupID&&r.MeetingDate.slice(0,7)===m).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
@@ -496,11 +527,11 @@ function gridHTML(forPrint){
  h+='<tr class="tot"><td class="sg">'+t('total')+'</td>'+ms.map(m=>'<td colspan="2">'+(totA[m]||0)+'</td><td colspan="2">'+rm(totO[m]||0)+'</td>').join('')+'</tr></table>';
  return h;
 }
-function vGrid(){perInit();return langFilterUI()+perPicker()+'<div class="note">'+t('attendance')+' / RM · <span class="st-ok">✓</span> '+t('st_CLOSED').replace(' ✓','')+' · <span class="st-bad">!</span> '+t('k_open')+' · <span class="st-wait">•</span> '+t('st_PENDING')+'</div><div class="card"><div class="scroll">'+gridHTML()+'</div></div><button class="btn block" onclick="printGrid()">'+t('savePdf')+'</button>';}
-function vNewcomers(){
- const f=S.sub.ncf||'NEW';const all=(S.d.newcomers||[]).slice().sort((a,b)=>String(b.At).localeCompare(String(a.At)));const l=all.filter(n=>n.Status===f);
- return '<div class="seg">'+['NEW','ASSIGNED','JOINED','NOT_JOINING'].map(k=>'<button class="'+(f===k?'on':'')+'" onclick="S.sub.ncf=\''+k+'\';render()">'+t('nc_'+k)+' '+all.filter(n=>n.Status===k).length+'</button>').join('')+'</div>'+
- '<div class="card"><div class="list">'+(l.length?l.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+' <span class="chip grey">'+t(n.Service)+'</span></div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+' · '+fmtDate(n.At)+'</div><div class="s">'+(n.GroupID?'→ '+esc(gName(n.GroupID)):(n.PrefGroupID?t('prefSG')+': '+esc(gName(n.PrefGroupID)):t('suggest')))+'</div></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
+function vGrid(){perInit();return '<div class="pagetitle">'+t('reportTitle')+'</div>'+perPicker()+'<div class="note">'+t('attendance')+' / RM · <span class="st-ok">✓</span> '+t('st_CLOSED').replace(' ✓','')+' · <span class="st-bad">!</span> '+t('k_open')+' · <span class="st-wait">•</span> '+t('st_PENDING')+'</div><div class="card"><div class="scroll">'+gridHTML()+'</div></div><button class="btn block" onclick="printGrid()">'+t('savePdf')+'</button>';}
+function vNewcomers(list){
+ const f=S.sub.ncf||'NEW';const all=(list||S.d.newcomers||[]).slice().sort((a,b)=>String(b.At).localeCompare(String(a.At)));const l=all.filter(n=>n.Status===f);
+ return '<select style="margin-bottom:6px" onchange="S.sub.ncf=this.value;render()">'+['NEW','ASSIGNED','JOINED','NOT_JOINING'].map(k=>'<option value="'+k+'"'+(f===k?' selected':'')+'>'+t('nc_'+k)+' ('+all.filter(n=>n.Status===k).length+')</option>').join('')+'</select>'+
+ '<div><div class="list">'+(l.length?l.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+' <span class="chip grey">'+t(n.Service)+'</span></div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+' · '+fmtDate(n.At)+'</div><div class="s">'+(n.GroupID?'→ '+esc(gName(n.GroupID)):(n.PrefGroupID?t('prefSG')+': '+esc(gName(n.PrefGroupID)):t('suggest')))+'</div></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
 }
 function ncModal(id){const n=S.d.newcomers.find(x=>x.NcID===id);const gs=S.d.groups.filter(g=>g.Service===n.Service&&String(g.Active).toUpperCase()!=='FALSE');
  openModal('<h2>'+esc(n.Name)+'</h2><div class="kv"><div>'+t('phone')+'</div><div><a href="'+waLink(n.Contact)+'" target="_blank" rel="noopener">'+esc(n.Contact)+'</a></div><div>'+t('service')+'</div><div>'+t(n.Service)+'</div><div>'+t('area')+'</div><div>'+esc(n.Area||'—')+'</div><div>'+t('prefSG')+'</div><div>'+esc(n.PrefGroupID?gName(n.PrefGroupID):t('suggest'))+'</div><div>'+t('notes')+'</div><div>'+esc(n.Notes||'—')+'</div><div>'+t('referredBy')+'</div><div>'+esc(n.ReferredBy||'—')+'</div><div></div><div class="tiny muted">'+fmtDT(n.At)+(n.UpdatedBy?' · '+esc(n.UpdatedBy):'')+'</div></div>'+
@@ -583,7 +614,9 @@ function printHistory(y){const l=S.d.reports.filter(r=>String(r.MeetingDate).sli
  l.map(r=>'<tr><td>'+fmtDate(r.MeetingDate)+'</td><td>'+(r.Kind==='NONE'?esc(reasonTxt(r)):esc(r.Lesson))+'</td><td>'+esc(r.Teacher)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.MemberCount)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.VisitorCount)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.Total)+'</td><td class="n">'+(r.Kind==='NONE'?'':rm(r.Offering))+'</td><td>'+t('st_'+r.Status)+'</td></tr>').join('')+
  '<tr><td colspan="5"><b>'+t('total')+'</b></td><td class="n"><b>'+l.reduce((s,r)=>s+Number(r.Total||0),0)+'</b></td><td class="n"><b>'+rm(l.reduce((s,r)=>s+Number(r.Offering||0),0))+'</b></td><td></td></tr></table>',true);}
 function printSched(){const s=S.sched;printDoc(t('schedule')+' – '+gName(s.gid)+' · '+s.q,schedTable(s).replace('class="grid"','class="p-t"')+'<div class="p-sig"><div>'+t('leaders')+'</div><div>'+t('COORD')+'</div></div>');}
-function printGrid(){const lf=S.sub.lf||'ALL';printDoc(t('grid')+' & '+t('offering')+' · '+perLabel()+(lf!=='ALL'?' · '+t(lf):''),'<div class="p-m" style="margin-bottom:6px">✓ '+t('st_CLOSED').replace(' ✓','')+' · ! '+t('k_open')+' · • '+t('st_PENDING')+'</div>'+gridHTML(true),true);}
+function printGrid(){const lf=S.sub.lf||'ALL',ms=perMonths(),ch=[];for(let i=0;i<ms.length;i+=6)ch.push(ms.slice(i,i+6));
+ const legend='<div class="p-m" style="margin-bottom:6px">'+t('attendance')+' / RM · ✓ '+t('st_CLOSED').replace(' ✓','')+' · ! '+t('k_open')+' · • '+t('st_PENDING')+'</div>';
+ printDoc(t('reportTitle')+' · '+perLabel()+(lf!=='ALL'?' · '+t('svc_'+lf):''),ch.map((c,i)=>'<div style="'+(i?'page-break-before:always;break-before:page;':'')+'">'+(ch.length>1?'<h2>'+mLong(c[0])+' – '+mLong(c[c.length-1])+'</h2>':'')+legend+gridHTML(true,c)+'</div>').join(''),true);}
 function printReceived(){const ms=perMonths();const l=S.d.reports.filter(r=>r.Status==='CLOSED'&&ms.indexOf(String(r.MeetingDate).slice(0,7))>-1).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
  printDoc(t('k_recv')+' · '+perLabel(),'<table class="p-t"><tr><th>'+t('meetingDate')+'</th><th>'+t('sgs')+'</th><th>'+t('witness1')+' / '+t('witness2')+'</th><th class="n">'+t('reported')+'</th><th class="n">'+t('received')+'</th></tr>'+l.map(r=>'<tr><td>'+fmtDate(r.MeetingDate)+'</td><td>'+esc(gName(r.GroupID))+'</td><td>'+esc(r.Witness1)+' / '+esc(r.Witness2)+'</td><td class="n">'+rm(r.Offering)+'</td><td class="n">'+rm(r.AcctAmount||r.Offering)+'</td></tr>').join('')+'<tr><td colspan="4"><b>'+t('total')+'</b></td><td class="n"><b>'+rm(l.reduce((s,r)=>s+Number(r.AcctAmount||r.Offering),0))+'</b></td></tr></table><div class="p-sig"><div>'+t('ACCOUNTS')+'</div><div>'+t('COORD')+'</div></div>');}
 T.en.status='Status';T.zh.status='状态';
