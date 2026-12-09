@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#4a3820">
 <title>TOW Small Group Management</title>
 <style>
-:root{--bg:#f4f2ec;--card:#fff;--ink:#1d2a3a;--muted:#6b7280;--line:#e6e2d8;--navy:#1f3a5f;--navy2:#2c5282;--gold:#c9a227;--green:#2e7d5b;--red:#b23b3b;--amber:#b7791f;--r:14px}
+:root{--bg:#f6f1e6;--card:#fff;--ink:#1d2a3a;--muted:#6b7280;--line:#e8dcc4;--navy:#4a3820;--navy2:#7a5f2c;--gold:#b8923a;--green:#2e7d5b;--red:#b23b3b;--amber:#b7791f;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#3d2e18,#5a4424);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
 header .emb{width:28px;height:40px;object-fit:contain;flex:none}
 header .brand{flex:1;min-width:0}
 header .t1{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;opacity:.75}
@@ -31,7 +31,7 @@ nav .dot{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);co
 .muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2>div{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d6d1c4;border-radius:10px;background:#fff;min-height:42px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d9cbae;border-radius:10px;background:#fff;min-height:42px}
 textarea{min-height:64px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-color:transparent}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;min-height:44px}
@@ -39,25 +39,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 .btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.sm{padding:7px 12px;font-size:13px;min-height:36px}
 .btn:disabled{opacity:.55}
 .link{border:0;background:none;color:var(--navy2);cursor:pointer;padding:0;font-weight:600}
-.seg{display:flex;background:#e9e5da;border-radius:11px;padding:3px;margin-bottom:12px;gap:2px}
+.seg{display:flex;background:#ebe2cf;border-radius:11px;padding:3px;margin-bottom:12px;gap:2px}
 .seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted);font-size:13.5px}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .list .it{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
 .list .it:first-child{border-top:0}
 .it .main{flex:1;min-width:0}.it .t{font-weight:600}.it .s{font-size:12.5px;color:var(--muted)}
 .right{text-align:right;white-space:nowrap}
-.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:var(--navy);font-weight:600;white-space:nowrap}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#f3ead6;color:var(--navy);font-weight:600;white-space:nowrap}
 .chip.ok{background:#e5f3ec;color:var(--green)}.chip.warn{background:#fdf3e1;color:var(--amber)}.chip.bad{background:#f9e6e6;color:var(--red)}.chip.grey{background:#efeeea;color:#6b7280}
 .note{font-size:12.5px;line-height:1.45;color:#52606d;background:#fff;border:1px dashed #d6d0c1;border-radius:10px;padding:8px 11px;margin-bottom:12px}
 .alert{background:#fdecec;border:1px solid #f1c2c2;color:#8a2a2a;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;cursor:pointer}
 .okbox{background:#e5f3ec;border:1px solid #b7dcc8;color:#1f5e43;border-radius:12px;padding:12px;margin-bottom:12px}
 .chk{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;user-select:none}
 .chk:first-child{border-top:0}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--navy)}
-.chk.on{background:#f3f7fd}
+.chk.on{background:#fbf5e6}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:var(--navy);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
+.kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:linear-gradient(135deg,#4a3820,#7a5f2c);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
 .bars{display:flex;align-items:flex-end;gap:6px;height:90px;border-bottom:1px solid var(--line);margin-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bars i{display:block;width:70%;max-width:26px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
@@ -66,12 +66,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -15px;padding:0 15px}
 table.grid{border-collapse:collapse;font-size:12px;min-width:100%}
 table.grid th,table.grid td{border:1px solid var(--line);padding:4px 5px;text-align:center;white-space:nowrap}
-table.grid th{background:#f6f4ee;font-size:11px}
+table.grid th{background:#f5eedf;font-size:11px}
 table.grid td.sg{text-align:left;position:sticky;left:0;background:#fff;font-weight:600;max-width:140px;white-space:normal;min-width:110px}
 table.grid th.sg{position:sticky;left:0;z-index:1}
 table.grid .rm{font-size:11px;color:var(--muted)}
 table.grid .none{color:var(--red);font-style:italic;font-size:11px}
-table.grid tr.tot td{font-weight:700;background:#faf9f5}
+table.grid tr.tot td{font-weight:700;background:#faf6ec}
 .st-ok{color:var(--green)}.st-bad{color:var(--red)}.st-wait{color:var(--amber)}
 .thread{border-left:3px solid var(--line);margin:8px 0 0 4px;padding-left:10px}
 .thread .m{margin:0 0 8px;font-size:13px}.thread .m b{font-size:12.5px}
@@ -85,10 +85,10 @@ table.grid tr.tot td{font-weight:700;background:#faf9f5}
 #toast.show{opacity:1}#toast.err{background:var(--red)}
 .center{max-width:420px;margin:7vh auto;padding:0 18px;text-align:center}
 .center .logo{width:250px;max-width:80%;margin:0 auto 14px;display:block}
-.skel{height:70px;border-radius:12px;background:linear-gradient(90deg,#ece8de 25%,#f6f4ee 50%,#ece8de 75%);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
+.skel{height:70px;border-radius:12px;background:linear-gradient(90deg,#ece3d0 25%,#f5eedf 50%,#ece3d0 75%);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
 @keyframes sk{to{background-position:-200% 0}}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:5px 10px;font-size:14px}.kv>div:nth-child(odd){color:var(--muted)}
-.slot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fcfbf8}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fdfaf3}
 .slot .h{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:2px}
 .slot .grid2 label{margin-top:6px}
 #print{display:none}
@@ -98,11 +98,11 @@ table.grid tr.tot td{font-weight:700;background:#faf9f5}
  body{background:#fff}
 }
 .p-doc{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
-.p-doc h1{font-size:16px;margin:0;color:#1f3a5f}.p-doc h2{font-size:12.5px;color:#1f3a5f;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #c9a227}
-.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1f3a5f;padding-bottom:8px;margin-bottom:8px}
-.p-t{width:100%;border-collapse:collapse}.p-t th{background:#1f3a5f;color:#fff;text-align:left;padding:4px 5px;font-size:10px}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
+.p-doc h1{font-size:16px;margin:0;color:#4a3820}.p-doc h2{font-size:12.5px;color:#4a3820;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #b8923a}
+.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #4a3820;padding-bottom:8px;margin-bottom:8px}
+.p-t{width:100%;border-collapse:collapse}.p-t th{background:#4a3820;color:#fff;text-align:left;padding:4px 5px;font-size:10px}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
 .p-t .n{text-align:right}.p-m{color:#6b7280;font-size:10px}
-.p-g th,.p-g td{text-align:center}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f6f4ee}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
+.p-g th,.p-g td{text-align:center}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f5eedf}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
 .p-sig{display:flex;gap:30px;margin-top:28px}.p-sig div{flex:1;border-top:1px solid #1d2a3a;padding-top:4px;font-size:10.5px}
 </style>
 <style id="pagecss"></style>
@@ -177,7 +177,7 @@ en:{church:'Tabernacle of Worship',app:'Small Group Management',
  yourContact:'Contact number',preferredService:'Which service do you attend?',svcEN:'English service',svcCH:'Chinese service',whereLive:'Where do you live? (area)',
  whichSG:'Which small group would you like to join?',notSure:'Not sure – please suggest one for me',anything:'Anything we should know? (best day/time, etc.)',whoSent:'Who invited / referred you? (optional)',
  sendJoin:'Send',thanks:'Thank you! Our small group team will contact you soon.',
- saved:'Saved',saving:'Saving…',error:'Something went wrong',
+ saved:'Saved',saving:'Saving…',error:'Something went wrong',adminLogin:'Admin sign in',username:'Username',password:'Password',signIn:'Sign in',logout:'Log out',sessionEnded:'Your session ended. Please sign in again.',notAdmin:'SG leaders, Accounts and coordinators: please use the link that was sent to you.',
  backups:'Backups',bk_on:'Weekly backup is ON',bk_onSub:'Every Sunday about 2am, a full copy of the Google Sheet is saved to Drive (TOW SG Management Backups). Copies older than 2 months are deleted automatically.',bk_off:'Weekly backup is OFF',bk_offSub:'Turn it on so a full copy of all reports, members, schedules and newcomers is saved every week.',bk_turnOn:'Turn on weekly backup',bk_turnOff:'Turn off weekly backup',bk_now:'Back up now',bk_last:'Last backup',bk_none:'No backup yet',bk_folder:'Open backup folder',open:'Open',openSheet:'Open the Google Sheet',bk_note:'Backup way in: if GitHub is ever down, the Apps Script /exec link with the same ?k=… opens this same app.',bk_scope:'If this is a permission error: open the Google Sheet and use the menu SG Management ▸ Turn ON weekly backup once.'},
 zh:{church:'敬拜堂',app:'小组管理',
  report:'报告',history:'记录',schedule:'聚会表',members:'组员',fund:'共同基金',
@@ -222,7 +222,7 @@ zh:{church:'敬拜堂',app:'小组管理',
  yourContact:'联络电话',preferredService:'您参加哪一堂聚会？',svcEN:'英文堂',svcCH:'中文堂',whereLive:'您住在哪一区？',
  whichSG:'您想加入哪一个小组？',notSure:'不确定 – 请为我推荐',anything:'还有什么需要我们知道？（方便的日子/时间等）',whoSent:'谁邀请/介绍您？（可选）',
  sendJoin:'提交',thanks:'谢谢！小组同工会尽快联络您。',
- saved:'已保存',saving:'保存中…',error:'出现错误',
+ saved:'已保存',saving:'保存中…',error:'出现错误',adminLogin:'管理员登入',username:'用户名',password:'密码',signIn:'登入',logout:'登出',sessionEnded:'登入已过期，请重新登入。',notAdmin:'小组长、财务和协调同工：请使用发给您的链接。',
  backups:'备份',bk_on:'每周备份：已开启',bk_onSub:'每个星期日凌晨约 2 点，完整的 Google Sheet 副本会保存到 Drive（TOW SG Management Backups）。超过 2 个月的副本会自动删除。',bk_off:'每周备份：未开启',bk_offSub:'开启后每周保存所有报告、组员、聚会表和新朋友的完整副本。',bk_turnOn:'开启每周备份',bk_turnOff:'关闭每周备份',bk_now:'立即备份',bk_last:'最近备份',bk_none:'尚无备份',bk_folder:'打开备份文件夹',open:'打开',openSheet:'打开 Google Sheet',bk_note:'备用入口：如 GitHub 无法打开，可用 Apps Script /exec 链接加上同样的 ?k=… 打开同一个应用。',bk_scope:'如出现权限错误：打开 Google Sheet，使用菜单 SG Management ▸ Turn ON weekly backup 一次。'}
 };
 function t(k,v){let s=(T[S.lang]&&T[S.lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(x=>s=s.replace('{'+x+'}',v[x]));return s;}
@@ -242,9 +242,15 @@ function call(fn,...args){
  });
 }
 const api=(fn,...a)=>call(fn,S.key,...a);
+function vLogin(msg){S.lang=store('lang_pub')||'en';document.getElementById('hdr').classList.add('hidden');document.getElementById('nav').classList.add('hidden');
+ document.getElementById('app').innerHTML='<div class="center" style="text-align:left"><img class="logo" src="'+LOGO+'" alt="Tabernacle of Worship"><h2 style="margin:0 0 4px;text-align:center">'+t('app')+'</h2><p class="muted small" style="text-align:center;margin:0 0 14px">'+t('adminLogin')+'</p>'+(msg?'<div class="alert" style="cursor:default">'+esc(msg)+'</div>':'')+
+ '<div class="card"><label>'+t('username')+'</label><input id="lu" autocapitalize="none" autocomplete="username"><label>'+t('password')+'</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin(document.getElementById(\'lb\'))"><button id="lb" class="btn block" onclick="doLogin(this)">'+t('signIn')+'</button></div>'+
+ '<p class="tiny muted" style="text-align:center">'+t('notAdmin')+'</p></div>';}
+async function doLogin(btn){busy(btn,1);try{const r=await call('adminLogin',val('lu'),document.getElementById('lp').value);S.key=r.token;store('adm',r.token);S.d=null;document.getElementById('app').innerHTML='<div class="skel"></div><div class="skel"></div>';await refresh();}catch(e){busy(btn,0);toast(String(e).indexOf('LINK_INVALID')>-1?t('error'):e,1);}}
+function logout(){store('adm',null);store('c_'+S.key,null);S.key='';S.d=null;vLogin();}
 async function refresh(){
  try{const d=await call('boot',S.key);S.d=d;S.offline=false;store('c_'+S.key,JSON.stringify(d));render();}
- catch(e){if(String(e).indexOf('LINK_INVALID')>-1){store('c_'+S.key,null);S.d=null;showCenter(t('badLink'));return;}
+ catch(e){if(String(e).indexOf('LINK_INVALID')>-1){store('c_'+S.key,null);S.d=null;if(String(S.key).indexOf('adm_')===0){store('adm',null);S.key='';vLogin(t('sessionEnded'));return;}showCenter(t('badLink'));return;}
   S.offline=true;if(S.d)render();else showCenter(t('offline'),true);}
 }
 
@@ -439,7 +445,7 @@ function acctCard(r){return '<div class="it" onclick="openReport(\''+r.ReportID+
 function acctButtons(r){
  if(['PENDING','RESPONDED','ESCALATED'].indexOf(r.Status)<0)return '';
  const lab1=r.Status==='PENDING'?t('btnReceived'):t('closeIt'),lab2=r.Status==='PENDING'?t('btnEscalate'):t('escalateAgain');
- return '<div class="card" style="margin-top:14px;background:#f7f9fc"><div class="grid2"><button class="btn green" onclick="acctModal(\''+r.ReportID+'\',\'RECEIVED\')">'+lab1+'</button><button class="btn red" onclick="acctModal(\''+r.ReportID+'\',\'ESCALATE\')">'+lab2+'</button></div></div>';}
+ return '<div class="card" style="margin-top:14px;background:#fbf7ee"><div class="grid2"><button class="btn green" onclick="acctModal(\''+r.ReportID+'\',\'RECEIVED\')">'+lab1+'</button><button class="btn red" onclick="acctModal(\''+r.ReportID+'\',\'ESCALATE\')">'+lab2+'</button></div></div>';}
 function acctModal(id,action){const r=S.d.reports.find(x=>x.ReportID===id);
  openModal('<h2>'+(action==='RECEIVED'?t('receivedTitle'):t('escalateTitle'))+'</h2><div class="small muted">'+esc(gName(r.GroupID))+' · '+fmtDate(r.MeetingDate)+' · '+t('reported')+' <b>'+rm(r.Offering)+'</b></div>'+
  '<label>'+t('amountReceived')+'</label><input id="aa" type="number" inputmode="decimal" value="'+(action==='RECEIVED'?r.Offering:'')+'"><label>'+t('remarks')+(action==='RECEIVED'?' <span class="muted">('+t('optional')+')</span>':'')+'</label><textarea id="ar"></textarea><label>'+t('yourName')+'</label><input id="an" value="'+esc(myName())+'">'+
@@ -504,21 +510,21 @@ async function ncSet(id,st,btn){busy(btn,1);try{await api('assignNewcomer',id,va
 function vSchedules(){const gs=scopedGroups();const gid=S.sub.sg||(gs[0]||{}).GroupID;const ql=qList();const q=S.sub.sq||ql[1];const s=loadSched(gid,q);
  return '<div class="per"><select onchange="S.sub.sg=this.value;render()">'+gs.map(g=>'<option value="'+g.GroupID+'"'+(g.GroupID===gid?' selected':'')+'>'+esc(g.Name)+'</option>').join('')+'</select><select onchange="S.sub.sq=this.value;render()">'+ql.map(x=>'<option'+(x===q?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
  '<div class="card">'+schedTable(s)+'</div><button class="btn block" onclick="S.sched=loadSched(\''+gid+'\',\''+q+'\');printSched()">'+t('savePdf')+'</button>';}
-function schedTable(s){return '<div class="scroll"><table class="grid" style="width:100%"><tr><th>'+t('sDate')+'</th><th>'+t('sHost')+'</th><th>'+t('sTeacher')+'</th><th>'+t('sWorship')+'</th><th>'+t('sNote')+'</th></tr>'+qMonths(s.q).map(m=>'<tr><td colspan="5" style="text-align:left;background:#faf9f5;font-weight:700">'+mLong(m)+'</td></tr>'+s.slots.filter(x=>x.m===m).map(x=>'<tr><td>'+(x.date?fmtDate(x.date):'<span class="muted">'+t('meeting'+x.n)+'</span>')+'</td><td>'+esc(x.host)+'</td><td>'+esc(x.teacher)+'</td><td>'+esc(x.worship)+'</td><td>'+esc(x.note)+'</td></tr>').join('')).join('')+'</table></div>'+(s.at?'<div class="tiny muted" style="margin-top:6px">'+t('lastSaved')+': '+esc(s.by)+' · '+fmtDT(s.at)+'</div>':'');}
+function schedTable(s){return '<div class="scroll"><table class="grid" style="width:100%"><tr><th>'+t('sDate')+'</th><th>'+t('sHost')+'</th><th>'+t('sTeacher')+'</th><th>'+t('sWorship')+'</th><th>'+t('sNote')+'</th></tr>'+qMonths(s.q).map(m=>'<tr><td colspan="5" style="text-align:left;background:#faf6ec;font-weight:700">'+mLong(m)+'</td></tr>'+s.slots.filter(x=>x.m===m).map(x=>'<tr><td>'+(x.date?fmtDate(x.date):'<span class="muted">'+t('meeting'+x.n)+'</span>')+'</td><td>'+esc(x.host)+'</td><td>'+esc(x.teacher)+'</td><td>'+esc(x.worship)+'</td><td>'+esc(x.note)+'</td></tr>').join('')).join('')+'</table></div>'+(s.at?'<div class="tiny muted" style="margin-top:6px">'+t('lastSaved')+': '+esc(s.by)+' · '+fmtDT(s.at)+'</div>':'');}
 
 /* ======================= ADMIN: manage ======================= */
 function base(){return window.__BASE__||(location.origin+location.pathname);}
 function vManage(){
  const m=S.sub.mg||'sgs';
  let h='<div class="seg"><button class="'+(m==='sgs'?'on':'')+'" onclick="S.sub.mg=\'sgs\';render()">'+t('sgs')+'</button><button class="'+(m==='links'?'on':'')+'" onclick="S.sub.mg=\'links\';render()">'+t('links')+'</button><button class="'+(m==='bk'?'on':'')+'" onclick="S.sub.mg=\'bk\';render()">'+t('backups')+'</button></div>';
- if(m==='bk')return h+vBackups();
+ if(m==='bk')return h+vBackups()+'<button class="btn ghost block" onclick="logout()">'+t('logout')+'</button>';
  if(m==='sgs'){const gs=S.d.groups.slice().sort((a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||(a.Sort-b.Sort));
   h+='<button class="btn block" style="margin:0 0 12px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t(sv)+'</div><div class="card"><div class="list">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="it" onclick="sgForm(\''+g.GroupID+'\')"><div class="main"><div class="t">'+esc(g.Name)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="s">'+esc(g.Leaders)+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div></div></div>').join('')+'</div></div>').join('');
  }else{
   const L=S.d.links,row=(label,url,key)=>'<div class="it" style="cursor:default;display:block"><div class="t small">'+esc(label)+'</div><div class="tiny muted" style="word-break:break-all">'+esc(url)+'</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn ghost sm" onclick="copyTxt(\''+esc(url)+'\')">'+t('copy')+'</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'">'+t('whatsapp')+'</a>'+(key?'<button class="btn ghost sm" onclick="regen(\''+key+'\',this)">'+t('newLink')+'</button>':'')+'</div></div>';
   const u=k=>base()+'?k='+k;
   h+='<div class="note">'+t('linkNote')+'</div><div class="sec">'+t('joinForm')+'</div><div class="card"><div class="list">'+row(t('joinEN'),base()+'?p=join&lang=en')+row(t('joinZH'),base()+'?p=join&lang=zh')+'</div></div>';
-  [['ADMIN',t('ADMIN')],['ACCOUNTS',t('ACCOUNTS')],['COORD',t('COORD')],['LEADER',t('LEADER')]].forEach(([r,lab])=>{const ls=L.filter(x=>x.Role===r);if(!ls.length)return;
+  [['ACCOUNTS',t('ACCOUNTS')],['COORD',t('COORD')],['LEADER',t('LEADER')]].forEach(([r,lab])=>{const ls=L.filter(x=>x.Role===r);if(!ls.length)return;
    h+='<div class="sec">'+lab+'</div><div class="card"><div class="list">'+ls.map(x=>row(x.Label,u(x.Key),x.Key)).join('')+'</div></div>';});
  }
  return h;
@@ -535,7 +541,7 @@ async function bkWeekly(btn,on){busy(btn,1);try{await api('setWeeklyBackup',on);
 function sgForm(id){const g=S.d.groups.find(x=>x.GroupID===id)||{Service:'EN',Active:true,Sort:99};const on=String(g.Active).toUpperCase()!=='FALSE'&&g.Active!==false;
  openModal('<h2>'+(id?esc(g.Name):t('addSG'))+'</h2><label>'+t('service')+'</label><select id="gs"><option value="EN">'+t('EN')+'</option><option value="CH"'+(g.Service==='CH'?' selected':'')+'>'+t('CH')+'</option></select><label>'+t('name')+'</label><input id="gn" value="'+esc(g.Name||'')+'"><label>'+t('leaders')+'</label><input id="gl" value="'+esc(g.Leaders||'')+'" placeholder="Name 1, Name 2"><label>'+t('location')+'</label><input id="glo" value="'+esc(g.Location||'')+'"><label>'+t('poolUrl')+'</label><input id="gp" value="'+esc(g.PoolFundUrl||'')+'" placeholder="https://…"><div class="grid2"><div><label>'+t('sort')+'</label><input id="go" type="number" value="'+esc(g.Sort)+'"></div><div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:0"><input id="ga" type="checkbox" style="width:20px;min-height:0"'+(on?' checked':'')+'>'+t('active')+'</label></div></div><div class="row-end"><button class="btn ghost sm" onclick="closeModal()">'+t('cancel')+'</button><button class="btn sm" onclick="saveSG(\''+(id||'')+'\',this)">'+t('save')+'</button></div>');}
 async function saveSG(id,btn){busy(btn,1);try{await api('saveGroup',{GroupID:id,Service:val('gs'),Name:val('gn'),Leaders:val('gl'),Location:val('glo'),PoolFundUrl:val('gp'),Sort:val('go'),Active:document.getElementById('ga').checked});closeModal();toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
-async function regen(k,btn){if(!confirm(t('confirmRegen')))return;busy(btn,1);try{const r=await api('regenLink',k);if(k===S.key){location.href=base()+'?k='+r.Key;return;}toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
+async function regen(k,btn){if(!confirm(t('confirmRegen')))return;busy(btn,1);try{const r=await api('regenLink',k);toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);toast(t('copied'));}catch(e){prompt('',s);}}
 
 /* ======================= Newcomer public form ======================= */
@@ -586,7 +592,7 @@ T.en.status='Status';T.zh.status='状态';
 function start(){
  const ql=Q.get('lang');
  if(S.page==='join'){S.lang=ql||store('lang_pub')||((navigator.language||'').startsWith('zh')?'zh':'en');vJoin();return;}
- if(!S.key){if(DEMO){demoPicker();return;}S.lang=store('lang_pub')||'en';showCenter(t('noKey'));return;}
+ if(!S.key){const a=store('adm');if(a)S.key=a;else{if(DEMO&&!Q.get('admin')){demoPicker();return;}vLogin();return;}}
  const cached=store('c_'+S.key);
  if(cached){try{S.d=JSON.parse(cached);}catch(e){}}
  const savedLang=store('lang_'+S.key);
@@ -600,7 +606,7 @@ function start(){
 /* ============ DEMO backend (only used when API_URL is empty) ============ */
 function demoPicker(){S.lang='en';const b=(k,l,s)=>'<a class="btn block'+(s?' ghost':'')+'" href="?k='+k+'">'+l+'</a>';
  document.getElementById('app').innerHTML='<div class="center"><img class="logo" src="'+LOGO+'"><h2 style="margin:0">Small Group Management</h2><p class="muted small">Demo with sample data. Nothing is saved. Open each role:</p>'+
- b('demo-leader-G04','SG Leader – S2 / Sendayan (EN)')+b('demo-leader-G07','SG Leader – Loop Road (中文)')+b('demo-accounts','Accounts')+b('demo-coord-en','Coordinator – English (Ps. Marianne)')+b('demo-coord-ch','Coordinator – 中文')+b('demo-admin','Admin (MJ)')+'<a class="btn block ghost" href="?p=join">Newcomer sign-up form</a></div>';}
+ b('demo-leader-G04','SG Leader – S2 / Sendayan (EN)')+b('demo-leader-G07','SG Leader – Loop Road (中文)')+b('demo-accounts','Accounts')+b('demo-coord-en','Coordinator – English (Ps. Marianne)')+b('demo-coord-ch','Coordinator – 中文')+'<a class="btn block" href="?admin=1">Admin sign-in (demo / demo)</a>'+'<a class="btn block ghost" href="?p=join">Newcomer sign-up form</a></div>';}
 const MOCK=(()=>{
  const G0=[['EN','Bukit Kaya / Permai / Galena','Kong Poh Ying, Tee Kim Ming'],['EN','Rahang SG','Vijayan M, David Ramesh'],['EN','Rasah SG','Ramesh Karaya, Cheah Kok Hon'],['EN','S2 / Sendayan','Ps. Derick Wong, Samson, Lavania'],['EN','S2 / RK','Ps. Kenrick Kong, Michelle Thong'],['EN','ONLINE SG','Ps. Marianne, Alvin Lee'],['CH','Loop Road','William Tham, Wendy Ng, Willi Tien'],['CH','Temiang','John Shim, Christine Tham'],['CH','Seremban 2','Danny Leong, Wong Tzin Wern'],['CH','Templer','Iris Yap, Grace Gan'],['CH','Rahang','Ps. Viven Tan, Ps. Melissa Lai, Jasmine Phang'],['CH','Rasah Jaya','Ps. Kevin Ong, Winnie Wong, Michelle Liow'],['CH','Thivy Jaya','James Siew, Anne Tay'],['CH','Seremban 3','Mary Ong, Jess Soh, Aldrin Wong']];
  const db={groups:G0.map((g,i)=>({GroupID:'G'+pad(i+1),Service:g[0],Name:g[1],Leaders:g[2],Location:g[1],PoolFundUrl:i===3?'https://example.com/pool-fund':'',Active:true,Sort:i+1})),members:[],reports:[],schedules:[],newcomers:[],links:[]};
@@ -648,6 +654,7 @@ const MOCK=(()=>{
   saveSchedule(k,gid,q,slots,name){who(k);const ex=db.schedules.find(s=>s.GroupID===gid&&s.Quarter===q);const rec={GroupID:gid,Quarter:q,Slots:slots,UpdatedBy:name,UpdatedAt:now()};if(ex)Object.assign(ex,rec);else db.schedules.push(rec);return true;},
   assignNewcomer(k,id,gid,st,name){who(k);const x=db.newcomers.find(z=>z.NcID===id);x.Status=st;if(st==='ASSIGNED')x.GroupID=gid;if(st==='NEW')x.GroupID='';x.UpdatedBy=name;return true;},
   saveGroup(k,g){const l=who(k);if(l.Role!=='ADMIN')throw new Error('No access');if(!g.Name)throw new Error('Name is required.');if(g.GroupID)Object.assign(db.groups.find(x=>x.GroupID===g.GroupID),g,{Sort:+g.Sort});else{const id=nid('G');db.groups.push(Object.assign({},g,{GroupID:id,Sort:+g.Sort||99}));db.links.push({Key:'demo-leader-'+id,Role:'LEADER',Scope:id,Label:'SG Leaders – '+g.Name});}return true;},
+  adminLogin(u,p){if(u!=='demo'||p!=='demo')throw new Error('Wrong username or password.');return{token:'demo-admin'};},
   backupStatus(k){if(who(k).Role!=='ADMIN')throw new Error('No access');return MBK;},backupNow(k){MBK.count++;MBK.last=now();MBK.lastUrl='https://docs.google.com/spreadsheets/';return{name:'backup'};},setWeeklyBackup(k,on){MBK.weekly=!!on;return true;},
   regenLink(k,old){const l=who(k);if(l.Role!=='ADMIN')throw new Error('No access');const x=db.links.find(z=>z.Key===old);const nk=old+'-'+(n++);x.Key=nk;return{Key:nk};}
  };
