@@ -20,7 +20,7 @@ header .t1{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;opacity
 header .t2{font-weight:600;font-size:17px;line-height:1.25}
 header .t3{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;flex:none}
-main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 48px}main.wide{max-width:1400px}main.wide .card:has(table.grid){padding:10px}
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;box-shadow:0 1px 3px rgba(60,45,10,.04)}
 nav .in{display:flex;max-width:860px;width:100%;overflow-x:auto;scrollbar-width:none;padding:0 8px}nav .in::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;border:0;background:none;padding:12px 12px 11px;font-size:13px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;border-bottom:2.5px solid transparent;white-space:nowrap}
@@ -65,7 +65,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 .tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;margin-bottom:6px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}.tile:hover{border-color:var(--navy2)}
 .tile .t{font-weight:600;font-size:13.5px}.tile .n{font-size:11.5px;color:var(--muted);margin-top:4px}
-.lnk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.lnk .t{font-weight:600;font-size:13px}.lnk .u{font-size:11px;color:#a59e8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px}.lnk .b{display:flex;gap:6px;flex-wrap:wrap}
+.jintro{background:#f6efdd;border:1px solid #ead8a6;color:#5e4a17;border-radius:10px;padding:8px 11px;font-size:13px;margin:8px 0 10px}.lnk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;min-width:0;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center}.lnk .t{font-weight:600;font-size:13px;min-width:0}.lnk .u{font-size:11px;color:#a59e8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1;min-width:0}.lnk .b{display:flex;gap:4px;grid-column:2;grid-row:1/span 2}.ib{position:relative;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);cursor:pointer;padding:0;flex:none}.ib:hover{background:#f6efdd}.ib.wa{color:#1f9d55}.ib[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#3b3220;color:#fff;font-size:11px;white-space:nowrap;padding:3px 7px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}.ib[data-tip]::before{content:'';position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#3b3220;opacity:0;transition:opacity .15s;z-index:5}.ib:hover::after,.ib:hover::before,.ib:focus-visible::after,.ib:focus-visible::before,.ib.tip::after,.ib.tip::before{opacity:1}
 ::placeholder{color:#bdb5a4;font-size:12.5px}
 #status{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-60px);z-index:40;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(60,45,10,.12);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:500;transition:transform .2s;display:flex;align-items:center;gap:7px}
 #status.show{transform:translateX(-50%) translateY(0)}#status.done{color:var(--green)}
@@ -87,7 +87,7 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{font
 .bars small{font-size:10.5px;color:var(--muted);margin-top:3px}
 .bars b{font-size:10.5px;color:var(--ink);margin-bottom:2px}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -15px;padding:0 15px}
-table.grid{border-collapse:collapse;font-size:12px;min-width:100%}
+table.grid{border-collapse:collapse;font-size:12px;width:100%}table.grid th.mon{letter-spacing:.06em}table.grid th.mt{line-height:1.25;font-weight:500;white-space:normal}.p-g th.mon{letter-spacing:.06em}.p-g th.mt{line-height:1.2;font-weight:normal}
 table.grid th,table.grid td{border:1px solid var(--line);padding:4px 5px;text-align:center;white-space:nowrap}
 table.grid th{background:#efe4c9;color:#4a3c1c;font-size:11.5px;font-weight:600}
 table.grid td.sg{text-align:left;position:sticky;left:0;background:#fff;font-weight:600;max-width:140px;white-space:normal;min-width:110px}
@@ -121,13 +121,13 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
  #print{display:block}
  body{background:#fff}
 }
-.p-doc{font-family:Poppins,Calibri,Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
+.p-doc{max-width:100%;font-family:Poppins,Calibri,Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
 .p-doc h1{font-size:15px;margin:0 0 2px;color:#5a4a22}.p-doc h2{font-size:12.5px;color:#7d6529;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #9e8339}
 .p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #8a7130;padding-bottom:10px;margin-bottom:10px;gap:16px}.p-ch{font-size:13px;font-weight:600;color:#5a4a22}
 .p-t{width:100%;border-collapse:collapse}.p-t th{background:#efe4c9;color:#2d2412;text-align:left;padding:5px 5px;font-size:10px;font-weight:700;border:1px solid #c9b98f}
 .p-t thead{display:table-header-group}.p-t tr{break-inside:avoid;page-break-inside:avoid}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
 .p-t .n{text-align:right}.p-m{color:#6b7280;font-size:10px}
-.p-g th,.p-g td{text-align:center}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f5eedf}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
+.p-t{table-layout:auto}.p-g{table-layout:fixed;width:100%}.p-g td.sg,.p-g th.sg{width:15%}.p-g th,.p-g td{text-align:center;word-wrap:break-word}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f5eedf}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
 .p-sig{display:flex;gap:30px;margin-top:28px}.p-sig div{flex:1;border-top:1px solid #1d2a3a;padding-top:4px;font-size:10.5px}
 </style>
 <style id="pagecss"></style>
@@ -202,8 +202,8 @@ en:{church:'Tabernacle of Worship',app:'Small Group Management',
  joinTitle:'Join a Small Group',joinSub:'Tell us a little about yourself and we will connect you with a small group near you.',
  yourContact:'Contact number',preferredService:'Which service do you attend?',svcEN:'English service',svcCH:'Chinese service',whereLive:'Where do you live? (area)',
  whichSG:'Which small group would you like to join?',notSure:'Not sure – please suggest one for me',anything:'Anything else we should know? (optional)',whoSent:'Who invited / referred you? (optional)',
- sendJoin:'Send',thanks:'Thank you! Our small group team will contact you soon.',
- saved:'Saved',saving:'Saving…',error:'Something went wrong',ps_loading:'Loading…',ps_saving:'Saving…',ps_done:'Saved ✓',printed:'Printed',noMembersAdmin:'No members listed yet.',recentMeetings:'Recent meetings',egPhone:'e.g. 012-345 6789',egArea:'e.g. Rasah Jaya, Seremban 2',egNotes:'e.g. I can only come after 8pm',egRef:'e.g. Ps. Viven / a friend',whichDay:'Which evening suits you?',dayHint:'Our small groups meet twice a month on a Tuesday or Wednesday evening. Online SG meets on Wednesdays.',day_TUE:'Tuesday',day_WED:'Wednesday',day_ANY:'Either',day_ONLINE:'Online (Wed)',adminLogin:'Admin sign in',username:'Username',password:'Password',signIn:'Sign in',logout:'Log out',sessionEnded:'Your session ended. Please sign in again.',notAdmin:'SG leaders, Accounts and coordinators: please use the link that was sent to you.',
+ sendJoin:'Send',thanks:'Thank you for your interest! We\'re so glad to hear from you. Our Small Group team will be in touch with you soon. Blessings!',joinWhen:'Small groups meet twice a month, Tue or Wed evening (online: Wed).',
+ saved:'Saved',saving:'Saving…',error:'Something went wrong',back:'Back',overview:'Overview',adults:'adults',kids:'kids',reports:'Reports',list:'list',notifyLeaders:'Notify the SG leaders',ncAlert:'{n} new person(s) assigned to your SG. Tap to see.',ps_loading:'Loading…',ps_saving:'Saving…',ps_done:'Saved ✓',printed:'Printed',noMembersAdmin:'No members listed yet.',recentMeetings:'Recent meetings',egPhone:'e.g. 012-345 6789',egArea:'e.g. Rasah Jaya, Seremban 2',egNotes:'e.g. I can only come after 8pm',egRef:'e.g. Ps. Viven / a friend',whichDay:'Which evening suits you?',dayHint:'Our small groups meet twice a month on a Tuesday or Wednesday evening. Online SG meets on Wednesdays.',day_TUE:'Tuesday',day_WED:'Wednesday',day_ANY:'Either',day_ONLINE:'Online (Wed)',adminLogin:'Admin sign in',username:'Username',password:'Password',signIn:'Sign in',logout:'Log out',sessionEnded:'Your session ended. Please sign in again.',notAdmin:'SG leaders, Accounts and coordinators: please use the link that was sent to you.',
  backups:'Backups',bk_on:'Weekly backup is ON',bk_onSub:'Every Sunday about 2am, a full copy of the Google Sheet is saved to Drive (TOW SG Management Backups). Copies older than 2 months are deleted automatically.',bk_off:'Weekly backup is OFF',bk_offSub:'Turn it on so a full copy of all reports, members, schedules and newcomers is saved every week.',bk_turnOn:'Turn on weekly backup',bk_turnOff:'Turn off weekly backup',bk_now:'Back up now',bk_last:'Last backup',bk_none:'No backup yet',bk_folder:'Open backup folder',open:'Open',openSheet:'Open the Google Sheet',bk_note:'Backup way in: if GitHub is ever down, the Apps Script /exec link with the same ?k=… opens this same app.',bk_scope:'If this is a permission error: open the Google Sheet and use the menu SG Management ▸ Turn ON weekly backup once.'},
 zh:{church:'敬拜堂',app:'小组管理',
  report:'报告',history:'记录',schedule:'聚会表',members:'组员',fund:'共同基金',
@@ -247,8 +247,8 @@ zh:{church:'敬拜堂',app:'小组管理',
  joinTitle:'加入小组',joinSub:'请告诉我们一些资料，我们会为您联系附近的小组。',
  yourContact:'联络电话',preferredService:'您参加哪一堂聚会？',svcEN:'英文堂',svcCH:'中文堂',whereLive:'您住在哪一区？',
  whichSG:'您想加入哪一个小组？',notSure:'不确定 – 请为我推荐',anything:'还有什么需要我们知道？（可选）',whoSent:'谁邀请/介绍您？（可选）',
- sendJoin:'提交',thanks:'谢谢！小组同工会尽快联络您。',
- saved:'已保存',saving:'保存中…',error:'出现错误',ps_loading:'加载中…',ps_saving:'保存中…',ps_done:'已保存 ✓',printed:'打印于',noMembersAdmin:'尚未列出组员。',recentMeetings:'最近聚会',egPhone:'例如：012-345 6789',egArea:'例如：Rasah Jaya、Seremban 2',egNotes:'例如：我晚上8点后才方便',egRef:'例如：Viven 牧师 / 朋友',whichDay:'哪一晚比较方便？',dayHint:'小组每月聚会两次，在星期二或星期三晚上。网上小组在星期三。',day_TUE:'星期二',day_WED:'星期三',day_ANY:'都可以',day_ONLINE:'网上（星期三）',adminLogin:'管理员登入',username:'用户名',password:'密码',signIn:'登入',logout:'登出',sessionEnded:'登入已过期，请重新登入。',notAdmin:'小组长、财务和协调同工：请使用发给您的链接。',
+ sendJoin:'提交',thanks:'谢谢您的关注！我们很高兴收到您的消息。小组同工会尽快与您联系。愿神祝福您！',joinWhen:'小组每月聚会两次，星期二或三晚上（线上：星期三）。',
+ saved:'已保存',saving:'保存中…',error:'出现错误',back:'返回',overview:'概况',adults:'成人',kids:'小孩',reports:'报告',list:'名单',notifyLeaders:'通知小组长',ncAlert:'有 {n} 位新朋友分配到您的小组。点击查看。',ps_loading:'加载中…',ps_saving:'保存中…',ps_done:'已保存 ✓',printed:'打印于',noMembersAdmin:'尚未列出组员。',recentMeetings:'最近聚会',egPhone:'例如：012-345 6789',egArea:'例如：Rasah Jaya、Seremban 2',egNotes:'例如：我晚上8点后才方便',egRef:'例如：Viven 牧师 / 朋友',whichDay:'哪一晚比较方便？',dayHint:'小组每月聚会两次，在星期二或星期三晚上。网上小组在星期三。',day_TUE:'星期二',day_WED:'星期三',day_ANY:'都可以',day_ONLINE:'网上（星期三）',adminLogin:'管理员登入',username:'用户名',password:'密码',signIn:'登入',logout:'登出',sessionEnded:'登入已过期，请重新登入。',notAdmin:'小组长、财务和协调同工：请使用发给您的链接。',
  backups:'备份',bk_on:'每周备份：已开启',bk_onSub:'每个星期日凌晨约 2 点，完整的 Google Sheet 副本会保存到 Drive（TOW SG Management Backups）。超过 2 个月的副本会自动删除。',bk_off:'每周备份：未开启',bk_offSub:'开启后每周保存所有报告、组员、聚会表和新朋友的完整副本。',bk_turnOn:'开启每周备份',bk_turnOff:'关闭每周备份',bk_now:'立即备份',bk_last:'最近备份',bk_none:'尚无备份',bk_folder:'打开备份文件夹',open:'打开',openSheet:'打开 Google Sheet',bk_note:'备用入口：如 GitHub 无法打开，可用 Apps Script /exec 链接加上同样的 ?k=… 打开同一个应用。',bk_scope:'如出现权限错误：打开 Google Sheet，使用菜单 SG Management ▸ Turn ON weekly backup 一次。'}
 };
 function t(k,v){let s=(T[S.lang]&&T[S.lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(x=>s=s.replace('{'+x+'}',v[x]));return s;}
@@ -274,7 +274,7 @@ function callRaw(fn,...args){
 }
 const api=(fn,...a)=>call(fn,S.key,...a);
 function vLogin(msg){S.lang=store('lang_pub')||'en';document.getElementById('hdr').classList.add('hidden');document.getElementById('nav').classList.add('hidden');
- document.getElementById('app').innerHTML='<div class="center" style="text-align:left"><img class="logo" src="'+LOGO+'" alt="Tabernacle of Worship"><h2 style="margin:0 0 4px;text-align:center">'+t('app')+'</h2><p class="muted small" style="text-align:center;margin:0 0 14px">'+t('adminLogin')+'</p>'+(msg?'<div class="alert" style="cursor:default">'+esc(msg)+'</div>':'')+
+ document.getElementById('app').classList.remove('wide');document.getElementById('app').innerHTML='<div class="center" style="text-align:left"><img class="logo" src="'+LOGO+'" alt="Tabernacle of Worship"><h2 style="margin:0 0 4px;text-align:center">'+t('app')+'</h2><p class="muted small" style="text-align:center;margin:0 0 14px">'+t('adminLogin')+'</p>'+(msg?'<div class="alert" style="cursor:default">'+esc(msg)+'</div>':'')+
  '<div class="card"><label>'+t('username')+'</label><input id="lu" autocapitalize="none" autocomplete="username"><label>'+t('password')+'</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin(document.getElementById(\'lb\'))"><button id="lb" class="btn block" onclick="doLogin(this)">'+t('signIn')+'</button></div>'+
  '<p class="tiny muted" style="text-align:center">'+t('notAdmin')+'</p></div>';}
 async function doLogin(btn){busy(btn,1);try{const r=await call('adminLogin',val('lu'),document.getElementById('lp').value);S.key=r.token;store('adm',r.token);S.d=null;document.getElementById('app').innerHTML='<div class="skel"></div><div class="skel"></div>';await refresh();}catch(e){busy(btn,0);toast(String(e).indexOf('LINK_INVALID')>-1?t('error'):e,1);}}
@@ -294,6 +294,7 @@ const todayStr=()=>ymd(new Date());
 const nowLocal=()=>{const d=new Date();return ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());};
 const fmtDate=s=>{if(!s)return'';const d=new Date(String(s).slice(0,10)+'T00:00:00');if(isNaN(d))return s;return S.lang==='zh'?d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});};
 const fmtDT=s=>{if(!s)return'';const x=String(s).replace('T',' ');return fmtDate(x.slice(0,10))+' '+x.slice(11,16);};
+const mFull=ym=>{const d=new Date(ym+'-01T00:00:00');return S.lang==='zh'?(d.getMonth()+1)+'月':d.toLocaleDateString('en-GB',{month:'long'}).toUpperCase();};
 const mName=ym=>{const d=new Date(ym+'-01T00:00:00');return S.lang==='zh'?(d.getMonth()+1)+'月':d.toLocaleDateString('en-GB',{month:'short'});};
 const mLong=ym=>{const d=new Date(ym+'-01T00:00:00');return S.lang==='zh'?d.getFullYear()+'年'+(d.getMonth()+1)+'月':d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});};
 const val=id=>{const e=document.getElementById(id);return e?String(e.value).trim():'';};
@@ -305,7 +306,7 @@ const G=id=>S.d.groups.find(g=>g.GroupID===id)||{};
 const gName=id=>G(id).Name||'';
 const leadersTxt=l=>String(l||'').split(',').map(x=>x.trim()).filter(Boolean).join(' / ');
 const tag=sv=>'<span class="tag '+(sv==='CH'?'CH':'EN')+'">'+(sv==='CH'?'CN':'EN')+'</span>';
-function sgBlock(gOrId,noLeaders){const g=typeof gOrId==='string'?G(gOrId):gOrId;const nm=esc(g.Name||'');const click=S.d&&['ADMIN','COORD'].indexOf(S.d.role)>-1;return '<div class="t">'+(click?'<span class="sgname" onclick="event.stopPropagation();sgModal(\''+g.GroupID+'\')">'+nm+'</span>':nm)+tag(g.Service)+'</div>'+(noLeaders||!g.Leaders?'':'<div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div>');}
+function sgBlock(gOrId,noLeaders){const g=typeof gOrId==='string'?G(gOrId):gOrId;const nm=esc(g.Name||'');const click=S.d&&['ADMIN','COORD'].indexOf(S.d.role)>-1;return '<div class="t">'+(click?'<span class="sgname" onclick="event.stopPropagation();openSG(\''+g.GroupID+'\')">'+nm+'</span>':nm)+tag(g.Service)+'</div>'+(noLeaders||!g.Leaders?'':'<div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div>');}
 const myName=()=>store('name')||'';
 const setMyName=n=>{if(n)store('name',n);};
 const stChip=s=>'<span class="chip '+({CLOSED:'ok',PENDING:'warn',ESCALATED:'bad',RESPONDED:'warn',NA:'grey'}[s]||'')+'">'+t('st_'+s)+'</span>';
@@ -334,19 +335,20 @@ function subtitle(){const d=S.d;if(d.role==='LEADER')return gName(d.scope)+' · 
 function badge(tab){const d=S.d;if(tab==='queries'){const n=d.reports.filter(r=>d.role==='ACCOUNTS'?r.Status==='RESPONDED':(r.Status==='ESCALATED'||r.Status==='RESPONDED')).length;return n;}
  if(tab==='check')return d.reports.filter(r=>r.Status==='PENDING').length;if(tab==='newcomers')return (d.newcomers||[]).filter(n=>n.Status==='NEW').length;
  if(tab==='history')return d.reports.filter(r=>r.Status==='ESCALATED').length;
+ if(tab==='members'&&d.role==='LEADER')return (d.newcomers||[]).filter(n=>n.Status==='ASSIGNED').length;
  if(tab==='dash')return d.reports.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED').length+(d.newcomers||[]).filter(n=>n.Status==='NEW').length;return 0;}
 function render(){
  const d=S.d;if(!d)return;
  const tabs=TABS[d.role];if(tabs.indexOf(S.tab)<0)S.tab=tabs[0];
  const h=document.getElementById('hdr');h.classList.remove('hidden');
- h.innerHTML='<img class="emb" src="'+EMBLEM+'" alt=""><div class="brand"><div class="t1">'+t('church')+'</div><div class="t2">'+t('app')+'</div><div class="t3">'+esc(subtitle())+'</div></div><button class="pill" onclick="toggleLang()">'+(S.lang==='en'?'中文':'EN')+'</button>';
+ h.innerHTML='<img class="emb" src="'+EMBLEM+'" alt=""><div class="brand"><div class="t1">'+t('church')+'</div><div class="t2">'+t('app')+'</div><div class="t3">'+esc(subtitle())+'</div></div>'+(d.sheetUrl?'<a class="pill" style="padding:6px 9px;display:flex;background:rgba(255,255,255,.14)" href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener" title="'+t('openSheet')+'"><svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#34a853"/><rect x="7" y="8" width="10" height="9" rx="1" fill="#fff"/><path d="M7 11h10M7 14h10M11 8v9" stroke="#34a853" stroke-width="1.3"/></svg></a>':'')+'<button class="pill" onclick="toggleLang()">'+(S.lang==='en'?'中文':'EN')+'</button>';
  const n=document.getElementById('nav');n.classList.remove('hidden');
  n.innerHTML='<div class="in">'+tabs.map(k=>{const b=badge(k);return '<button class="'+(S.tab===k?'on':'')+'" onclick="go(\''+k+'\')">'+icon(k)+t(k)+(b?'<span class="dot">'+b+'</span>':'')+'</button>';}).join('')+'</div>';
  const V={report:vReport,history:vHistory,schedule:vSchedule,members:vMembers,fund:vFund,check:vCheck,queries:vQueries,done:vDone,dash:vDash,grid:vGrid,newcomers:vNewcomers,manage:vManage,schedules:vSchedules};
- document.getElementById('app').innerHTML=(S.offline?'<div class="note">⚠ '+t('offline')+'</div>':'')+V[S.tab]();
+ document.getElementById('app').classList.toggle('wide',S.tab==='grid'&&!S.sub.sgp);document.getElementById('app').innerHTML=(S.offline?'<div class="note">⚠ '+t('offline')+'</div>':'')+(S.sub.sgp&&['ADMIN','COORD'].indexOf(d.role)>-1?vSGProfile():V[S.tab]());
  if(S.tab==='report')afterReport();
 }
-function go(k){S.tab=k;window.scrollTo(0,0);render();}
+function go(k){S.tab=k;S.sub.sgp=null;window.scrollTo(0,0);render();}
 function toggleLang(){S.lang=S.lang==='en'?'zh':'en';store('lang_'+(S.key||'pub'),S.lang);if(S.page==='join')vJoin();else render();}
 
 /* ======================= SG LEADER ======================= */
@@ -356,7 +358,7 @@ function schedFor(gid){return (S.d.schedules||[]).filter(s=>s.GroupID===gid).fla
 function prefillFromSchedule(f){const sl=schedFor(f.GroupID);const cur=sl.find(x=>x.date===f.MeetingDate);if(cur){if(!f.Teacher)f.Teacher=cur.teacher||'';if(!f.Place)f.Place=cur.host||'';}
  const nx=sl.find(x=>x.date>f.MeetingDate);if(nx&&!f.NextDate){f.NextDate=nx.date;f.NextHost=f.NextHost||nx.host||'';}}
 function activeMembers(){return (S.d.members||[]).filter(m=>String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).sort((a,b)=>(a.Type===b.Type?0:a.Type==='KID'?1:-1)||a.Name.localeCompare(b.Name));}
-function queryBanner(){const n=S.d.reports.filter(r=>r.Status==='ESCALATED').length;return n?'<div class="alert" onclick="go(\'history\');S.sub.hist=\'q\';render()">⚠ '+t('queryAlert',{n:n})+'</div>':'';}
+function queryBanner(){const n=S.d.reports.filter(r=>r.Status==='ESCALATED').length;const nc=(S.d.newcomers||[]).filter(x=>x.Status==='ASSIGNED').length;return (n?'<div class="alert" onclick="go(\'history\');S.sub.hist=\'q\';render()">⚠ '+t('queryAlert',{n:n})+'</div>':'')+(nc?'<div class="alert" style="background:#fdf6e3;border-color:#ead8a6;color:#6b5414" onclick="go(\'members\')">🆕 '+t('ncAlert',{n:nc})+'</div>':'');}
 function vReport(){
  if(S.sub.doneId){const id=S.sub.doneId;return queryBanner()+'<div class="okbox"><b>✓ '+t('submitted')+'</b></div><button class="btn block" onclick="printReport(\''+id+'\')">'+t('viewPdf')+'</button><button class="btn ghost block" onclick="S.sub.doneId=null;S.form=null;render()">'+t('another')+'</button>';}
  if(!S.form){S.form=blankForm();prefillFromSchedule(S.form);}
@@ -534,7 +536,7 @@ function vDash(){
  else if(dk==='offer'||dk==='recv'){title=dk==='offer'?t('k_offer'):t('k_recv');const L=perSG();
   body=tbl([t('sgs'),t('reported'),t('received'),''],L.map(x=>'<tr>'+sgCell(x.g)+'<td>'+rm(x.o)+'</td><td>'+rm(x.rc)+'</td><td>'+(x.o>x.rc?'<span class="st-wait">•</span>':'<span class="st-ok">✓</span>')+'</td></tr>'),'<tr class="tot"><td>'+t('total')+'</td><td>'+rm(off)+'</td><td>'+rm(recv)+'</td><td></td></tr>');}
  else if(dk==='open'){title=t('k_open');body=openL.length?vQueries(openL):'<div class="okbox" style="margin:0">'+t('noQueries')+'</div>';}
- else if(dk==='nc'){title=t('newcomers');body=vNewcomers(ncs);}
+ else if(dk==='nc'){title=t('newcomers');body='<div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn ghost sm" onclick="ncShare()">'+t('whatsapp')+' '+t('list')+'</button><button class="btn ghost sm" onclick="printNewcomers()">⤓ PDF</button></div>'+vNewcomers(ncs);}
  else if(dk==='missing'){title=t('notReported')+' · '+mLong(cm);body=miss.length?'<div class="list">'+miss.map(g=>'<div class="it" style="cursor:default"><div class="main">'+sgBlock(g)+'</div></div>').join('')+'</div>':'<div class="okbox" style="margin:0">✓</div>';}
  h+='<div class="card detail" id="dt"><div class="dh"><b>'+title+'</b></div>'+body+'</div>';
  return h;
@@ -544,7 +546,7 @@ function gridCell(r){if(!r)return '<td class="muted">–</td><td></td>';if(r.Kin
  return '<td onclick="openReport(\''+r.ReportID+'\')" style="cursor:pointer">'+r.Total+'</td><td class="rm" onclick="openReport(\''+r.ReportID+'\')" style="cursor:pointer">'+(Number(r.Offering)?Number(r.Offering).toFixed(0):'–')+' '+st+'</td>';}
 function gridHTML(forPrint,only){
  let {ms,gs,rs}=periodData();if(only)ms=only;
- let h='<table class="'+(forPrint?'p-t p-g':'grid')+'"><tr><th class="sg" rowspan="2">'+t('sgs')+'</th>'+ms.map(m=>'<th colspan="4">'+mName(m)+'</th>').join('')+'</tr><tr>'+ms.map(()=>'<th colspan="2">'+t('m1')+'</th><th colspan="2">'+t('m2')+'</th>').join('')+'</tr>';
+ let h='<table class="'+(forPrint?'p-t p-g':'grid')+'"><tr><th class="sg" rowspan="2">'+t('sgs')+'</th>'+ms.map(m=>'<th colspan="4" class="mon">'+mFull(m)+'</th>').join('')+'</tr><tr>'+ms.map(()=>'<th colspan="2" class="mt">'+t('m1').replace(' ','<br>').replace('次','次<br>')+'</th><th colspan="2" class="mt">'+t('m2').replace(' ','<br>').replace('次','次<br>')+'</th>').join('')+'</tr>';
  const totA={},totO={};
  gs.forEach(g=>{h+='<tr><td class="sg">'+(forPrint?esc(g.Name)+' <span class="p-m">['+(g.Service==='CH'?'CN':'EN')+']</span><div class="p-m">'+esc(leadersTxt(g.Leaders))+'</div>':sgBlock(g))+'</td>';ms.forEach(m=>{const l=rs.filter(r=>r.GroupID===g.GroupID&&r.MeetingDate.slice(0,7)===m).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
   l.forEach(r=>{if(r.Kind!=='NONE'){totA[m]=(totA[m]||0)+Number(r.Total||0);totO[m]=(totO[m]||0)+Number(r.Offering||0);}});
@@ -561,20 +563,62 @@ function vNewcomers(list){
 function ncModal(id){const n=S.d.newcomers.find(x=>x.NcID===id);const gs=S.d.groups.filter(g=>g.Service===n.Service&&String(g.Active).toUpperCase()!=='FALSE').sort(byName);
  openModal('<h2>'+esc(n.Name)+'</h2><div class="kv"><div>'+t('phone')+'</div><div><a href="'+waLink(n.Contact)+'" target="_blank" rel="noopener">'+esc(n.Contact)+'</a></div><div>'+t('service')+'</div><div>'+t(n.Service)+'</div><div>'+t('area')+'</div><div>'+esc(n.Area||'—')+'</div><div>'+t('prefSG')+'</div><div>'+esc(n.PrefGroupID?gName(n.PrefGroupID):t('suggest'))+'</div><div>'+t('notes')+'</div><div>'+esc(n.Notes||'—')+'</div><div>'+t('referredBy')+'</div><div>'+esc(n.ReferredBy||'—')+'</div><div></div><div class="tiny muted">'+fmtDT(n.At)+(n.UpdatedBy?' · '+esc(n.UpdatedBy):'')+'</div></div>'+
  '<label>'+t('chooseSG')+'</label><select id="ng">'+gs.map(g=>'<option value="'+g.GroupID+'"'+((n.GroupID||n.PrefGroupID)===g.GroupID?' selected':'')+'>'+esc(g.Name)+' – '+esc(g.Leaders)+'</option>').join('')+'</select>'+
- '<button class="btn block" onclick="ncSet(\''+id+'\',\'ASSIGNED\',this)">'+t('assign')+'</button><div class="row-end"><button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NOT_JOINING\',this)">'+t('notJoining')+'</button>'+(n.Status!=='NEW'?'<button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NEW\',this)">'+t('backToNew')+'</button>':'')+'<button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');}
-async function ncSet(id,st,btn){busy(btn,1);try{await api('assignNewcomer',id,val('ng'),st,myName()||S.d.label);closeModal();toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
+ (n.Status==='ASSIGNED'?'<button class="btn green block" onclick="shareText(t(\'notifyLeaders\'),ncAssignMsg(\''+id+'\'))">'+t('notifyLeaders')+'</button>':'')+'<button class="btn block" onclick="ncSet(\''+id+'\',\'ASSIGNED\',this)">'+t('assign')+'</button><div class="row-end"><button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NOT_JOINING\',this)">'+t('notJoining')+'</button>'+(n.Status!=='NEW'?'<button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NEW\',this)">'+t('backToNew')+'</button>':'')+'<button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');}
+async function ncSet(id,st,btn){busy(btn,1);try{await api('assignNewcomer',id,val('ng'),st,myName()||S.d.label);closeModal();await refresh();if(st==='ASSIGNED')shareText(t('notifyLeaders'),ncAssignMsg(id));}catch(e){toast(e,1);busy(btn,0);}}
 function vSchedules(){const gs=scopedGroups();const gid=S.sub.sg||(gs[0]||{}).GroupID;const ql=qList();const q=S.sub.sq||ql[1];const s=loadSched(gid,q);
  return '<div class="per"><select onchange="S.sub.sg=this.value;render()">'+gs.map(g=>'<option value="'+g.GroupID+'"'+(g.GroupID===gid?' selected':'')+'>'+esc(g.Name)+'</option>').join('')+'</select><select onchange="S.sub.sq=this.value;render()">'+ql.map(x=>'<option'+(x===q?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
  '<div class="card">'+schedTable(s)+'</div><button class="btn block" onclick="S.sched=loadSched(\''+gid+'\',\''+q+'\');printSched()">'+t('savePdf')+'</button>';}
 function schedTable(s){return '<div class="scroll"><table class="grid" style="width:100%"><tr><th>'+t('sDate')+'</th><th>'+t('sHost')+'</th><th>'+t('sTeacher')+'</th><th>'+t('sWorship')+'</th><th>'+t('sNote')+'</th></tr>'+qMonths(s.q).map(m=>'<tr><td colspan="5" style="text-align:left;background:#faf6ec;font-weight:700">'+mLong(m)+'</td></tr>'+s.slots.filter(x=>x.m===m).map(x=>'<tr><td>'+(x.date?fmtDate(x.date):'<span class="muted">'+t('meeting'+x.n)+'</span>')+'</td><td>'+esc(x.host)+'</td><td>'+esc(x.teacher)+'</td><td>'+esc(x.worship)+'</td><td>'+esc(x.note)+'</td></tr>').join('')).join('')+'</table></div>'+(s.at?'<div class="tiny muted" style="margin-top:6px">'+t('lastSaved')+': '+esc(s.by)+' · '+fmtDT(s.at)+'</div>':'');}
 
-function sgModal(gid){const g=G(gid);const ms=(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).sort((a,b)=>(a.Type===b.Type?0:a.Type==='KID'?1:-1)||a.Name.localeCompare(b.Name));
+function sgModalOld(gid){const g=G(gid);const ms=(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).sort((a,b)=>(a.Type===b.Type?0:a.Type==='KID'?1:-1)||a.Name.localeCompare(b.Name));
  const ad=ms.filter(m=>m.Type!=='KID'),kd=ms.filter(m=>m.Type==='KID');const last=S.d.reports.filter(r=>r.GroupID===gid).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate)).slice(0,4);
  openModal('<h2 style="margin-bottom:2px">'+esc(g.Name)+tag(g.Service)+'</h2><div class="sgl" style="margin-bottom:12px">'+esc(leadersTxt(g.Leaders))+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div>'+
  '<div class="sec" style="margin-top:4px">'+t('members')+' · '+ad.length+' '+t('adults')+(kd.length?' · '+kd.length+' '+t('kids'):'')+'</div>'+
  (ms.length?'<div class="tiles2" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">'+ms.map(m=>'<div class="tile" style="cursor:default;padding:7px 10px"><div class="t" style="font-weight:500">'+esc(m.Name)+(m.Type==='KID'?' <span class="chip grey">'+t('kid')+'</span>':'')+'</div>'+(m.Phone?'<div class="n">'+esc(m.Phone)+'</div>':'')+'</div>').join('')+'</div>':'<div class="muted small">'+t('noMembersAdmin')+'</div>')+
  (last.length?'<div class="sec">'+t('recentMeetings')+'</div><div class="list">'+last.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t" style="font-weight:500">'+fmtDate(r.MeetingDate)+'</div><div class="s">'+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total)+'</div></div><div class="right">'+(r.Kind==='NONE'?'':rm(r.Offering)+' ')+stChip(r.Status)+'</div></div>').join('')+'</div>':'')+
  '<div class="row-end">'+(S.d.role==='ADMIN'?'<button class="btn ghost sm" onclick="sgForm(\''+gid+'\')">'+t('edit')+'</button>':'')+'<button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');}
+
+/* ---------- SG profile (admin & coordinators) — everything except the pool fund ---------- */
+function openSG(gid){closeModal();S.sub.sgp=gid;S.sub.sgt=S.sub.sgt||'ov';render();window.scrollTo(0,0);}
+function vSGProfile(){
+ const gid=S.sub.sgp,g=G(gid),tab=S.sub.sgt||'ov',y=S.sub.sgy||new Date().getFullYear();
+ const ms=(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).sort((a,b)=>(a.Type===b.Type?0:a.Type==='KID'?1:-1)||a.Name.localeCompare(b.Name));
+ const reps=S.d.reports.filter(r=>r.GroupID===gid).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
+ const ncs=(S.d.newcomers||[]).filter(n=>n.GroupID===gid);
+ let h='<button class="link small" onclick="S.sub.sgp=null;render()">‹ '+t('back')+'</button><div class="card" style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><div style="font-size:18px;font-weight:600">'+esc(g.Name)+tag(g.Service)+'</div><div class="sgl" style="font-size:12.5px">'+esc(leadersTxt(g.Leaders))+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div></div>'+(S.d.role==='ADMIN'?'<button class="btn ghost sm" onclick="sgForm(\''+gid+'\')">'+t('edit')+'</button>':'')+'</div></div>';
+ h+='<div class="seg">'+[['ov',t('overview')],['mem',t('members')+' '+ms.length],['rep',t('reports')+' '+reps.length],['sch',t('schedule')],['nc',t('newcomers')+' '+ncs.length]].map(x=>'<button class="'+(tab===x[0]?'on':'')+'" onclick="S.sub.sgt=\''+x[0]+'\';render()">'+x[1]+'</button>').join('')+'</div>';
+ if(tab==='ov'){const yr=reps.filter(r=>r.MeetingDate.slice(0,4)===String(y)),m=yr.filter(r=>r.Kind!=='NONE'),a=m.reduce((s,r)=>s+Number(r.Total||0),0);
+  const open=reps.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED');const st=(v,l,c)=>'<div class="stat'+(c?' '+c:'')+'" style="cursor:default"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';
+  h+=yearSel(y)+'<div class="stats">'+st(m.length,t('k_meetings'))+st(m.length?Math.round(a/m.length*10)/10:0,t('k_avg'))+st(m.reduce((s,r)=>s+Number(r.VisitorCount||0),0),t('k_visitors'))+st(rm(yr.reduce((s,r)=>s+Number(r.Offering||0),0)),t('k_offer'))+st(rm(yr.filter(r=>r.Status==='CLOSED').reduce((s,r)=>s+Number(r.AcctAmount||r.Offering||0),0)),t('k_recv'))+st(open.length,t('k_open'),open.length?'bad':'')+'</div>';
+  h+='<div class="card"><h3>'+t('recentMeetings')+'</h3>'+repList(reps.slice(0,5))+'</div>';
+  if(open.length)h+='<div class="card"><h3>'+t('k_open')+'</h3>'+vQueries(open)+'</div>';}
+ if(tab==='mem')h+='<div class="sec" style="margin-top:0">'+ms.filter(m=>m.Type!=='KID').length+' '+t('adults')+' · '+ms.filter(m=>m.Type==='KID').length+' '+t('kids')+'</div>'+(ms.length?'<div class="tiles2" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">'+ms.map(m=>'<div class="tile" style="cursor:default;padding:8px 10px"><div class="t" style="font-weight:500">'+esc(m.Name)+(m.Type==='KID'?' <span class="chip grey">'+t('kid')+'</span>':'')+'</div>'+(m.Phone?'<div class="n"><a href="'+waLink(m.Phone)+'" target="_blank" rel="noopener">'+esc(m.Phone)+'</a></div>':'')+'</div>').join('')+'</div>':'<div class="muted small">'+t('noMembersAdmin')+'</div>');
+ if(tab==='rep'){const l=reps.filter(r=>r.MeetingDate.slice(0,4)===String(y));h+='<div class="per"><select onchange="S.sub.sgy=+this.value;render()">'+[0,1,2].map(i=>new Date().getFullYear()-i).map(v=>'<option'+(v===y?' selected':'')+'>'+v+'</option>').join('')+'</select><button class="btn ghost sm" onclick="printHistory('+y+',\''+gid+'\')">⤓ PDF</button></div><div class="card">'+repList(l)+'</div>';}
+ if(tab==='sch'){const ql=qList(),q=S.sub.sq||ql[1],sc=loadSched(gid,q);h+='<div class="per"><select onchange="S.sub.sq=this.value;render()">'+ql.map(x=>'<option'+(x===q?' selected':'')+'>'+x+'</option>').join('')+'</select><button class="btn ghost sm" onclick="S.sched=loadSched(\''+gid+'\',\''+q+'\');printSched()">⤓ PDF</button></div><div class="card">'+schedTable(sc)+'</div>';}
+ if(tab==='nc')h+='<div class="card"><div class="list">'+(ncs.length?ncs.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+'</div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+(n.Notes?' · '+esc(n.Notes):'')+'</div></div><div class="right"><span class="chip '+(n.Status==='JOINED'?'ok':n.Status==='ASSIGNED'?'warn':'grey')+'">'+t('nc_'+n.Status)+'</span></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
+ return h;
+}
+function yearSel(y){return '<div class="per"><select onchange="S.sub.sgy=+this.value;render()">'+[0,1,2].map(i=>new Date().getFullYear()-i).map(v=>'<option'+(v===y?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';}
+function repList(l){return '<div class="list">'+(l.length?l.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t" style="font-weight:500">'+fmtDate(r.MeetingDate)+'</div><div class="s">'+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total+' · '+t('visitorsCount')+' '+r.VisitorCount+(r.Lesson?' · '+esc(r.Lesson):''))+'</div></div><div class="right">'+(r.Kind==='NONE'?'':'<div>'+rm(r.Offering)+'</div>')+stChip(r.Status)+'</div></div>').join(''):'<div class="muted small">'+t('noReports')+'</div>')+'</div>';}
+
+/* ---------- Newcomer notices & reports ---------- */
+function ncLine(n,i){return (i!=null?(i+1)+'. ':'• ')+n.Name+' – '+n.Contact+(n.Area?' – '+n.Area:'')+(n.Notes?' – '+n.Notes:'')+(n.Status==='NEW'&&n.PrefGroupID?' – wants '+gName(n.PrefGroupID):'');}
+function ncWhatsText(list,status,lf){
+ const svc=lf&&lf!=='ALL'?' ('+T.en['svc_'+lf]+')':'';
+ if(status==='ASSIGNED'||status==='JOINED'){const by={};list.forEach(n=>{(by[n.GroupID]=by[n.GroupID]||[]).push(n);});
+  return '*'+(status==='ASSIGNED'?'Newcomers assigned to SGs':'Newcomers who joined SGs')+svc+'* – '+fmtDate(todayStr())+'\n'+Object.keys(by).map(gid=>{const g=G(gid);return '\n*'+g.Name+'* ['+(g.Service==='CH'?'CN':'EN')+'] – '+leadersTxt(g.Leaders)+'\n'+by[gid].map(n=>ncLine(n)).join('\n');}).join('\n')+'\n\n'+(status==='ASSIGNED'?'Please contact them and update the SG Management app (Members tab). Thank you!':'');}
+ return '*Newcomers to assign'+svc+'* – '+fmtDate(todayStr())+' ('+list.length+')\n\n'+list.map((n,i)=>ncLine(n,i)+' ['+(n.Service==='CH'?'CN':'EN')+']').join('\n');
+}
+function shareText(title,txt){openModal('<h2>'+esc(title)+'</h2><textarea id="shm" style="min-height:220px;font-size:13px">'+esc(txt)+'</textarea><a class="btn block green" id="wal" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+t('whatsapp')+'</a><button class="btn ghost block" onclick="copyTxt(document.getElementById(\'shm\').value)">'+t('copy')+'</button><div class="row-end"><button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');
+ document.getElementById('shm').oninput=e=>{document.getElementById('wal').href='https://wa.me/?text='+encodeURIComponent(e.target.value);};}
+function ncAssignMsg(id){const n=S.d.newcomers.find(x=>x.NcID===id),g=G(n.GroupID);
+ return 'Hi '+leadersTxt(g.Leaders)+' 🙏\nA newcomer has been assigned to *'+g.Name+'*:\n\n'+ncLine(n)+(n.ReferredBy?'\nReferred by: '+n.ReferredBy:'')+'\n\nPlease reach out to them and add them in the SG Management app (Members tab) once they join. Thank you!';}
+function ncListFor(lf){const v=lf||S.sub.lf||'ALL';return (S.d.newcomers||[]).filter(n=>v==='ALL'||n.Service===v);}
+function ncShare(){const st=S.sub.ncf||'NEW',l=ncListFor().filter(n=>n.Status===st);shareText(t('nc_'+st)+' · '+t('newcomers'),ncWhatsText(l,st,S.sub.lf||'ALL'));}
+function printNewcomers(){const st=S.sub.ncf||'NEW',lf=S.sub.lf||'ALL',l=ncListFor().filter(n=>n.Status===st).sort((a,b)=>String(a.At).localeCompare(String(b.At)));
+ const head='<tr><th>#</th><th>'+t('name')+'</th><th>'+t('phone')+'</th><th>'+t('service')+'</th><th>'+t('area')+'</th><th>'+(st==='NEW'?t('prefSG'):t('sgs'))+'</th><th>'+t('notes')+'</th><th>'+t('referredBy')+'</th><th>'+t('date')+'</th></tr>';
+ const row=(n,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(n.Name)+'</b></td><td>'+esc(n.Contact)+'</td><td>'+(n.Service==='CH'?'CN':'EN')+'</td><td>'+esc(n.Area)+'</td><td>'+esc(n.GroupID?gName(n.GroupID)+' ('+leadersTxt(G(n.GroupID).Leaders)+')':(n.PrefGroupID?gName(n.PrefGroupID):t('suggest')))+'</td><td>'+esc(n.Notes)+'</td><td>'+esc(n.ReferredBy)+'</td><td>'+fmtDate(n.At)+'</td></tr>';
+ printDoc(t('newcomers')+' – '+t('nc_'+st)+(lf!=='ALL'?' · '+t('svc_'+lf):''),'<table class="p-t">'+head+(l.length?l.map(row).join(''):'<tr><td colspan="9">—</td></tr>')+'</table>',true);}
 
 /* ======================= ADMIN: manage ======================= */
 function base(){return window.__BASE__||(location.origin+location.pathname);}
@@ -584,9 +628,9 @@ function vManage(){
  if(m==='bk')return h+vBackups()+'<button class="btn ghost block" onclick="logout()">'+t('logout')+'</button>';
  if(m==='sgs'){const gs=S.d.groups.slice().sort(byName);
   const mc=gid=>(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).length;
-  h+='<button class="btn block" style="margin:0 0 4px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t('svc_'+sv)+' · '+gs.filter(g=>g.Service===sv).length+'</div><div class="tiles2">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="tile" onclick="sgModal(\''+g.GroupID+'\')"><div class="t">'+esc(g.Name)+tag(g.Service)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div><div class="n">'+t('members')+': '+mc(g.GroupID)+'</div></div>').join('')+'</div>').join('');
+  h+='<button class="btn block" style="margin:0 0 4px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t('svc_'+sv)+' · '+gs.filter(g=>g.Service===sv).length+'</div><div class="tiles2">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="tile" onclick="openSG(\''+g.GroupID+'\')"><div class="t">'+esc(g.Name)+tag(g.Service)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div><div class="n">'+t('members')+': '+mc(g.GroupID)+'</div></div>').join('')+'</div>').join('');
  }else{
-  const L=S.d.links,row=(label,url,key)=>'<div class="lnk"><div class="t">'+esc(label)+'</div><div class="u">'+esc(url)+'</div><div class="b"><button class="btn ghost sm" onclick="copyTxt(\''+esc(url)+'\')">'+t('copy')+'</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'">'+t('whatsapp')+'</a>'+(key?'<button class="btn ghost sm" onclick="regen(\''+key+'\',this)">'+t('newLink')+'</button>':'')+'</div></div>';
+  const L=S.d.links,row=(label,url,key)=>'<div class="lnk"><div class="t">'+esc(label)+'</div><div class="u">'+esc(url)+'</div><div class="b"><button class="ib" data-tip="'+t('copy')+'" aria-label="'+t('copy')+'" onclick="copyTxt(\''+esc(url)+'\')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><a class="ib wa" data-tip="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3z"/></svg></a>'+(key?'<button class="ib" data-tip="'+t('newLink')+'" aria-label="'+t('newLink')+'" onclick="regen(\''+key+'\',this)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>':'')+'</div></div>';
   const u=k=>base()+'?k='+k;const wrap=x=>'<div class="tiles2" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">'+x+'</div>';
   h+='<div class="note">'+t('linkNote')+'</div><div class="sec">'+t('joinForm')+'</div>'+wrap(row(t('joinEN'),base()+'?p=join&lang=en')+row(t('joinZH'),base()+'?p=join&lang=zh'));
   [['ACCOUNTS',t('ACCOUNTS')],['COORD',t('COORD')],['LEADER',t('LEADER')]].forEach(([r,lab])=>{let ls=L.filter(x=>x.Role===r);if(!ls.length)return;
@@ -615,16 +659,16 @@ let PUB=null;
 async function vJoin(){
  document.getElementById('hdr').classList.add('hidden');document.getElementById('nav').classList.add('hidden');
  const app=document.getElementById('app');
- if(!PUB){app.innerHTML='<div class="center"><div class="skel"></div></div>';try{PUB=await call('publicGroups');}catch(e){PUB=[];}}
+ if(!PUB){app.innerHTML='<div style="max-width:520px;margin:0 auto"><img src="'+LOGO+'" style="height:62px;margin:4px 0 10px" alt="Tabernacle of Worship">'+'<div class="jintro">🗓 '+t('joinWhen')+'</div>'+'<div class="skel"></div></div>';try{PUB=await call('publicGroups');}catch(e){PUB=[];}}
  const svc=S.sub.jsvc||'';
  app.innerHTML='<div style="max-width:520px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px"><img src="'+LOGO+'" style="height:62px" alt="Tabernacle of Worship"><button class="btn ghost sm" onclick="toggleLang()">'+(S.lang==='en'?'中文':'English')+'</button></div>'+
  (S.sub.jdone?'<div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:34px">🙏</div><p style="font-size:15px;font-weight:500;margin:8px 0 0">'+t('thanks')+'</p></div>':
- '<div class="card"><h2 style="margin:0 0 4px">'+t('joinTitle')+'</h2><p class="small muted" style="margin:0 0 6px">'+t('joinSub')+'</p>'+
+ '<div class="card"><h2 style="margin:0 0 4px">'+t('joinTitle')+'</h2><p class="small muted" style="margin:0 0 6px">'+t('joinSub')+'</p>'+'<div class="jintro">🗓 '+t('joinWhen')+'</div>'+
  '<label>'+t('name')+' *</label><input id="jn"><label>'+t('yourContact')+' *</label><input id="jc" inputmode="tel" placeholder="'+t('egPhone')+'">'+
  '<label>'+t('preferredService')+' *</label><div class="seg"><button class="'+(svc==='EN'?'on':'')+'" onclick="jSvc(\'EN\')">'+t('svcEN')+'</button><button class="'+(svc==='CH'?'on':'')+'" onclick="jSvc(\'CH\')">'+t('svcCH')+'</button></div>'+
  '<label>'+t('whereLive')+'</label><input id="ja" placeholder="'+t('egArea')+'">'+
  (svc?'<label>'+t('whichSG')+'</label><select id="jg"><option value="">'+t('notSure')+'</option>'+PUB.filter(g=>g.Service===svc).sort((a,b)=>String(a.Name).localeCompare(String(b.Name))).map(g=>'<option value="'+g.GroupID+'">'+esc(g.Name)+'</option>').join('')+'</select>':'')+
- '<label>'+t('whichDay')+'</label><div class="tiny muted" style="margin:-2px 0 6px">'+t('dayHint')+'</div><div class="seg">'+['TUE','WED','ANY','ONLINE'].map(d=>'<button class="'+(S.sub.jday===d?'on':'')+'" onclick="jKeep(()=>S.sub.jday=\''+d+'\')">'+t('day_'+d)+'</button>').join('')+'</div>'+
+ '<label>'+t('whichDay')+'</label><div class="seg">'+['TUE','WED','ANY','ONLINE'].map(d=>'<button class="'+(S.sub.jday===d?'on':'')+'" onclick="jKeep(()=>S.sub.jday=\''+d+'\')">'+t('day_'+d)+'</button>').join('')+'</div>'+
  '<label>'+t('anything')+'</label><textarea id="jt" style="min-height:54px" placeholder="'+t('egNotes')+'"></textarea><label>'+t('whoSent')+'</label><input id="jr" placeholder="'+t('egRef')+'"><input id="jw" class="hidden" tabindex="-1" autocomplete="off">'+
  '<button class="btn block" onclick="sendJoin(this)">'+t('sendJoin')+'</button></div>')+'</div>';
 }
@@ -649,8 +693,8 @@ function printReport(id){const r=S.d.reports.find(x=>x.ReportID===id);const g=G(
   if(r.NextDate)b+='<h2>'+t('nextMeeting')+'</h2><table class="p-t"><tr><td style="width:30%"><b>'+t('nextDate')+'</b></td><td>'+fmtDate(r.NextDate)+' '+esc(r.NextTime)+'</td></tr><tr><td><b>'+t('nextHost')+'</b></td><td>'+esc(r.NextHost)+'</td></tr><tr><td><b>'+t('nextAddr')+'</b></td><td>'+esc(r.NextAddress)+'</td></tr></table>';}
  b+='<p class="p-m" style="margin-top:10px">'+t('preparedBy')+': <b>'+esc(r.PreparedBy)+'</b> · '+fmtDT(r.PreparedAt)+' · '+t('st_'+r.Status)+'</p>';
  printDoc(t('report')+' – '+g.Name,b);}
-function printHistory(y){const l=S.d.reports.filter(r=>String(r.MeetingDate).slice(0,4)===String(y)).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
- printDoc(gName(S.d.scope)+' · '+y,'<table class="p-t"><tr><th>'+t('meetingDate')+'</th><th>'+t('lesson')+'</th><th>'+t('teacher')+'</th><th class="n">'+t('membersCount')+'</th><th class="n">'+t('visitorsCount')+'</th><th class="n">'+t('total')+'</th><th class="n">'+t('offering')+'</th><th>'+t('status')+'</th></tr>'+
+function printHistory(y,gid){gid=gid||S.d.scope;const l=S.d.reports.filter(r=>r.GroupID===gid&&String(r.MeetingDate).slice(0,4)===String(y)).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
+ printDoc(gName(gid)+' · '+y,'<table class="p-t"><tr><th>'+t('meetingDate')+'</th><th>'+t('lesson')+'</th><th>'+t('teacher')+'</th><th class="n">'+t('membersCount')+'</th><th class="n">'+t('visitorsCount')+'</th><th class="n">'+t('total')+'</th><th class="n">'+t('offering')+'</th><th>'+t('status')+'</th></tr>'+
  l.map(r=>'<tr><td>'+fmtDate(r.MeetingDate)+'</td><td>'+(r.Kind==='NONE'?esc(reasonTxt(r)):esc(r.Lesson))+'</td><td>'+esc(r.Teacher)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.MemberCount)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.VisitorCount)+'</td><td class="n">'+(r.Kind==='NONE'?'':r.Total)+'</td><td class="n">'+(r.Kind==='NONE'?'':rm(r.Offering))+'</td><td>'+t('st_'+r.Status)+'</td></tr>').join('')+
  '<tr><td colspan="5"><b>'+t('total')+'</b></td><td class="n"><b>'+l.reduce((s,r)=>s+Number(r.Total||0),0)+'</b></td><td class="n"><b>'+rm(l.reduce((s,r)=>s+Number(r.Offering||0),0))+'</b></td><td></td></tr></table>',true);}
 function printSched(){const s=S.sched;printDoc(t('schedule')+' – '+gName(s.gid)+' · '+s.q,schedTable(s).replace('class="grid"','class="p-t"')+'<div class="p-sig"><div>'+t('leaders')+'</div><div>'+t('COORD')+'</div></div>');}
@@ -662,6 +706,7 @@ function printReceived(){const ms=perMonths();const l=S.d.reports.filter(r=>r.St
 T.en.status='Status';T.zh.status='状态';
 
 /* ======================= Start ======================= */
+document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('.ib');if(b){b.classList.add('tip');setTimeout(()=>b.classList.remove('tip'),1200);}},{passive:true});
 function start(){
  const ql=Q.get('lang');
  if(S.page==='join'){S.lang=ql||store('lang_pub')||((navigator.language||'').startsWith('zh')?'zh':'en');vJoin();return;}
@@ -709,7 +754,7 @@ const MOCK=(()=>{
    const o={role:l.Role,scope:l.Scope,label:l.Label,groups:gs.map(g=>Object.assign({},g,l.Role==='LEADER'?{}:{PoolFundUrl:undefined})),reports:db.reports.filter(inG)};
    if(l.Role==='LEADER'){o.members=db.members.filter(inG);o.schedules=db.schedules.filter(inG);o.newcomers=db.newcomers.filter(x=>x.GroupID===l.Scope&&(x.Status==='ASSIGNED'||x.Status==='JOINED'));}
    if(l.Role==='COORD'||l.Role==='ADMIN'){o.schedules=db.schedules.filter(inG);o.newcomers=db.newcomers.filter(x=>l.Role==='ADMIN'||x.Service===l.Scope);o.members=db.members.filter(inG);o.memberCounts={};db.members.filter(inG).forEach(m=>o.memberCounts[m.GroupID]=(o.memberCounts[m.GroupID]||0)+1);}
-   if(l.Role==='ADMIN'){o.groups=db.groups;o.links=db.links;}return o;},
+   if(l.Role==='ADMIN'){o.groups=db.groups;o.links=db.links;o.sheetUrl='https://docs.google.com/spreadsheets/';}return o;},
   publicGroups(){return db.groups.filter(g=>g.Active).map(g=>({GroupID:g.GroupID,Service:g.Service,Name:g.Name}));},
   submitNewcomer(d){if(!d.Name)throw new Error('Please fill in your name.');if(String(d.Contact).replace(/\D/g,'').length<8)throw new Error('Please fill in a valid contact number.');if(!d.Service)throw new Error('Please choose a service.');db.newcomers.push(Object.assign({NcID:nid('N'),At:now(),Status:'NEW',GroupID:''},d));return{ok:true};},
   saveReport(k,r){const l=who(k);const g=db.groups.find(x=>x.GroupID===r.GroupID);if(!ok(l,g))throw new Error('No access');if(!r.MeetingDate)throw new Error('Please choose the meeting date.');
