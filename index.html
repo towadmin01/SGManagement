@@ -28,9 +28,9 @@ nav button svg{width:17px;height:17px}
 nav button.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy2)}
 nav .dot{background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:0 6px;line-height:16px;font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(60,45,10,.03)}
-.card h3{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:600;border-left:3px solid var(--navy2);padding-left:9px;line-height:1.3;display:flex;align-items:center;gap:6px;color:var(--ink)}
 h2{font-weight:600}.pagetitle{font-size:18px;font-weight:600;margin:2px 2px 12px;color:var(--ink)}
-.sec{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--navy);margin:16px 2px 8px}
+.sec{font-size:12.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#5a4a22;background:#f1e8d3;border-left:3px solid var(--navy2);padding:7px 12px;border-radius:8px;margin:18px 0 8px}
 .muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2>div{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 label{display:block;font-size:12.5px;font-weight:500;margin:10px 0 4px;color:#4a463d}
@@ -61,6 +61,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 .kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:var(--hdr);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
+.sgname{cursor:pointer}.sgname:hover{text-decoration:underline;text-decoration-color:var(--navy2)}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;margin-bottom:6px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}.tile:hover{border-color:var(--navy2)}
+.tile .t{font-weight:600;font-size:13.5px}.tile .n{font-size:11.5px;color:var(--muted);margin-top:4px}
+.lnk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.lnk .t{font-weight:600;font-size:13px}.lnk .u{font-size:11px;color:#a59e8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px}.lnk .b{display:flex;gap:6px;flex-wrap:wrap}
+::placeholder{color:#bdb5a4;font-size:12.5px}
+#status{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-60px);z-index:40;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(60,45,10,.12);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:500;transition:transform .2s;display:flex;align-items:center;gap:7px}
+#status.show{transform:translateX(-50%) translateY(0)}#status.done{color:var(--green)}
+#status .sp{width:12px;height:12px;border:2px solid #e3d6b4;border-top-color:var(--navy2);border-radius:50%;animation:spin .8s linear infinite}#status.done .sp{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 .tag{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.4px;padding:1px 6px;border-radius:5px;vertical-align:2px;margin-left:5px;line-height:15px}
 .tag.EN{background:#e4eef0;color:#2f6f7a}.tag.CH{background:#f6e7e2;color:#a1453a}
 .sgl{font-size:11.5px;color:#9a9486;font-weight:400;line-height:1.35;margin-top:1px}
@@ -70,7 +80,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 .stat .v{font-size:24px;font-weight:500;color:var(--navy);line-height:1.2}.stat .l{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .stat.on{border-color:var(--navy2);box-shadow:0 0 0 2px rgba(158,131,57,.18)}.stat.bad .v{color:var(--red)}.stat.warn .v{color:var(--amber)}
 .detail{border-color:var(--navy2)}.detail .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.detail .dh b{font-size:15px;font-weight:600}
-table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{font-weight:500;color:var(--muted);font-size:11.5px;text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}table.mini th:first-child,table.mini td:first-child{text-align:left}table.mini td{padding:7px 4px;border-bottom:1px solid #f2ecdf;text-align:right}table.mini tr.tot td{font-weight:600;border-bottom:0}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{font-weight:600;color:#5a4a22;background:#f3ecdc;font-size:11.5px;text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}table.mini th:first-child,table.mini td:first-child{text-align:left}table.mini td{padding:7px 4px;border-bottom:1px solid #f2ecdf;text-align:right}table.mini tr.tot td{font-weight:600;border-bottom:0}
 .bars{display:flex;align-items:flex-end;gap:6px;height:90px;border-bottom:1px solid var(--line);margin-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .bars i{display:block;width:70%;max-width:26px;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
@@ -79,7 +89,7 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini th{font
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -15px;padding:0 15px}
 table.grid{border-collapse:collapse;font-size:12px;min-width:100%}
 table.grid th,table.grid td{border:1px solid var(--line);padding:4px 5px;text-align:center;white-space:nowrap}
-table.grid th{background:#f5eedf;font-size:11px}
+table.grid th{background:#efe4c9;color:#4a3c1c;font-size:11.5px;font-weight:600}
 table.grid td.sg{text-align:left;position:sticky;left:0;background:#fff;font-weight:600;max-width:140px;white-space:normal;min-width:110px}
 table.grid th.sg{position:sticky;left:0;z-index:1}
 table.grid .rm{font-size:11px;color:var(--muted)}
@@ -106,14 +116,16 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
 .slot .grid2 label{margin-top:6px}
 #print{display:none}
 @media print{
- header,nav,main,#modal,#toast{display:none!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,nav,main,#modal,#toast,#status{display:none!important}
  #print{display:block}
  body{background:#fff}
 }
 .p-doc{font-family:Poppins,Calibri,Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:#1d2a3a;font-size:11px}
-.p-doc h1{font-size:16px;margin:0;color:#7d6529}.p-doc h2{font-size:12.5px;color:#7d6529;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #9e8339}
-.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #7d6529;padding-bottom:8px;margin-bottom:8px}
-.p-t{width:100%;border-collapse:collapse}.p-t th{background:#7d6529;color:#fff;text-align:left;padding:4px 5px;font-size:10px}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
+.p-doc h1{font-size:15px;margin:0 0 2px;color:#5a4a22}.p-doc h2{font-size:12.5px;color:#7d6529;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #9e8339}
+.p-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #8a7130;padding-bottom:10px;margin-bottom:10px;gap:16px}.p-ch{font-size:13px;font-weight:600;color:#5a4a22}
+.p-t{width:100%;border-collapse:collapse}.p-t th{background:#efe4c9;color:#2d2412;text-align:left;padding:5px 5px;font-size:10px;font-weight:700;border:1px solid #c9b98f}
+.p-t thead{display:table-header-group}.p-t tr{break-inside:avoid;page-break-inside:avoid}.p-t td{border:1px solid #ddd8cc;padding:4px 5px;font-size:10.5px;vertical-align:top}
 .p-t .n{text-align:right}.p-m{color:#6b7280;font-size:10px}
 .p-g th,.p-g td{text-align:center}.p-g td.sg{text-align:left;font-weight:bold}.p-g .none{color:#b23b3b;font-style:italic}.p-g .rm{color:#444}.p-g tr.tot td{font-weight:bold;background:#f5eedf}.p-g td{font-size:9.5px;padding:3px}.p-g th{text-align:center}
 .p-sig{display:flex;gap:30px;margin-top:28px}.p-sig div{flex:1;border-top:1px solid #1d2a3a;padding-top:4px;font-size:10.5px}
@@ -126,6 +138,7 @@ table.grid tr.tot td{font-weight:700;background:#faf6ec}
 <main id="app"></main>
 <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 <div id="toast"></div>
+<div id="status"><span class="sp"></span><span id="stt"></span></div>
 <div id="print"></div>
 <script>
 /* =====================================================================
@@ -188,9 +201,9 @@ en:{church:'Tabernacle of Worship',app:'Small Group Management',
  // newcomer public
  joinTitle:'Join a Small Group',joinSub:'Tell us a little about yourself and we will connect you with a small group near you.',
  yourContact:'Contact number',preferredService:'Which service do you attend?',svcEN:'English service',svcCH:'Chinese service',whereLive:'Where do you live? (area)',
- whichSG:'Which small group would you like to join?',notSure:'Not sure – please suggest one for me',anything:'Anything we should know? (best day/time, etc.)',whoSent:'Who invited / referred you? (optional)',
+ whichSG:'Which small group would you like to join?',notSure:'Not sure – please suggest one for me',anything:'Anything else we should know? (optional)',whoSent:'Who invited / referred you? (optional)',
  sendJoin:'Send',thanks:'Thank you! Our small group team will contact you soon.',
- saved:'Saved',saving:'Saving…',error:'Something went wrong',adminLogin:'Admin sign in',username:'Username',password:'Password',signIn:'Sign in',logout:'Log out',sessionEnded:'Your session ended. Please sign in again.',notAdmin:'SG leaders, Accounts and coordinators: please use the link that was sent to you.',
+ saved:'Saved',saving:'Saving…',error:'Something went wrong',ps_loading:'Loading…',ps_saving:'Saving…',ps_done:'Saved ✓',printed:'Printed',noMembersAdmin:'No members listed yet.',recentMeetings:'Recent meetings',egPhone:'e.g. 012-345 6789',egArea:'e.g. Rasah Jaya, Seremban 2',egNotes:'e.g. I can only come after 8pm',egRef:'e.g. Ps. Viven / a friend',whichDay:'Which evening suits you?',dayHint:'Our small groups meet twice a month on a Tuesday or Wednesday evening. Online SG meets on Wednesdays.',day_TUE:'Tuesday',day_WED:'Wednesday',day_ANY:'Either',day_ONLINE:'Online (Wed)',adminLogin:'Admin sign in',username:'Username',password:'Password',signIn:'Sign in',logout:'Log out',sessionEnded:'Your session ended. Please sign in again.',notAdmin:'SG leaders, Accounts and coordinators: please use the link that was sent to you.',
  backups:'Backups',bk_on:'Weekly backup is ON',bk_onSub:'Every Sunday about 2am, a full copy of the Google Sheet is saved to Drive (TOW SG Management Backups). Copies older than 2 months are deleted automatically.',bk_off:'Weekly backup is OFF',bk_offSub:'Turn it on so a full copy of all reports, members, schedules and newcomers is saved every week.',bk_turnOn:'Turn on weekly backup',bk_turnOff:'Turn off weekly backup',bk_now:'Back up now',bk_last:'Last backup',bk_none:'No backup yet',bk_folder:'Open backup folder',open:'Open',openSheet:'Open the Google Sheet',bk_note:'Backup way in: if GitHub is ever down, the Apps Script /exec link with the same ?k=… opens this same app.',bk_scope:'If this is a permission error: open the Google Sheet and use the menu SG Management ▸ Turn ON weekly backup once.'},
 zh:{church:'敬拜堂',app:'小组管理',
  report:'报告',history:'记录',schedule:'聚会表',members:'组员',fund:'共同基金',
@@ -233,9 +246,9 @@ zh:{church:'敬拜堂',app:'小组管理',
  joinForm:'新朋友登记表',joinEN:'英文表格',joinZH:'中文表格',
  joinTitle:'加入小组',joinSub:'请告诉我们一些资料，我们会为您联系附近的小组。',
  yourContact:'联络电话',preferredService:'您参加哪一堂聚会？',svcEN:'英文堂',svcCH:'中文堂',whereLive:'您住在哪一区？',
- whichSG:'您想加入哪一个小组？',notSure:'不确定 – 请为我推荐',anything:'还有什么需要我们知道？（方便的日子/时间等）',whoSent:'谁邀请/介绍您？（可选）',
+ whichSG:'您想加入哪一个小组？',notSure:'不确定 – 请为我推荐',anything:'还有什么需要我们知道？（可选）',whoSent:'谁邀请/介绍您？（可选）',
  sendJoin:'提交',thanks:'谢谢！小组同工会尽快联络您。',
- saved:'已保存',saving:'保存中…',error:'出现错误',adminLogin:'管理员登入',username:'用户名',password:'密码',signIn:'登入',logout:'登出',sessionEnded:'登入已过期，请重新登入。',notAdmin:'小组长、财务和协调同工：请使用发给您的链接。',
+ saved:'已保存',saving:'保存中…',error:'出现错误',ps_loading:'加载中…',ps_saving:'保存中…',ps_done:'已保存 ✓',printed:'打印于',noMembersAdmin:'尚未列出组员。',recentMeetings:'最近聚会',egPhone:'例如：012-345 6789',egArea:'例如：Rasah Jaya、Seremban 2',egNotes:'例如：我晚上8点后才方便',egRef:'例如：Viven 牧师 / 朋友',whichDay:'哪一晚比较方便？',dayHint:'小组每月聚会两次，在星期二或星期三晚上。网上小组在星期三。',day_TUE:'星期二',day_WED:'星期三',day_ANY:'都可以',day_ONLINE:'网上（星期三）',adminLogin:'管理员登入',username:'用户名',password:'密码',signIn:'登入',logout:'登出',sessionEnded:'登入已过期，请重新登入。',notAdmin:'小组长、财务和协调同工：请使用发给您的链接。',
  backups:'备份',bk_on:'每周备份：已开启',bk_onSub:'每个星期日凌晨约 2 点，完整的 Google Sheet 副本会保存到 Drive（TOW SG Management Backups）。超过 2 个月的副本会自动删除。',bk_off:'每周备份：未开启',bk_offSub:'开启后每周保存所有报告、组员、聚会表和新朋友的完整副本。',bk_turnOn:'开启每周备份',bk_turnOff:'关闭每周备份',bk_now:'立即备份',bk_last:'最近备份',bk_none:'尚无备份',bk_folder:'打开备份文件夹',open:'打开',openSheet:'打开 Google Sheet',bk_note:'备用入口：如 GitHub 无法打开，可用 Apps Script /exec 链接加上同样的 ?k=… 打开同一个应用。',bk_scope:'如出现权限错误：打开 Google Sheet，使用菜单 SG Management ▸ Turn ON weekly backup 一次。'}
 };
 function t(k,v){let s=(T[S.lang]&&T[S.lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(x=>s=s.replace('{'+x+'}',v[x]));return s;}
@@ -246,7 +259,12 @@ const S={key:Q.get('k')||'',page:Q.get('p')||'',lang:'en',d:null,tab:'',sub:{},f
 function store(k,v){try{if(v===undefined)return localStorage.getItem('sgm_'+k);if(v===null)localStorage.removeItem('sgm_'+k);else localStorage.setItem('sgm_'+k,v);}catch(e){return null}}
 
 /* ---------------- Server ---------------- */
+function setStat(m){const e=document.getElementById('status');if(!e)return;clearTimeout(e._t);if(!m){e.className='';return;}document.getElementById('stt').textContent=t('ps_'+m);e.className='show '+m;if(m==='done')e._t=setTimeout(()=>e.className='',1600);}
 function call(fn,...args){
+ const write=!/^(boot|publicGroups|backupStatus)$/.test(fn);setStat(write?'saving':'loading');
+ return callRaw(fn,...args).then(r=>{setStat(write?'done':null);return r;},e=>{setStat(null);throw e;});
+}
+function callRaw(fn,...args){
  return new Promise((res,rej)=>{
   if(IN_GAS){google.script.run.withSuccessHandler(res).withFailureHandler(e=>rej(e&&e.message||String(e))).gasCall(fn,args);return;}
   if(DEMO){setTimeout(()=>{try{res(JSON.parse(JSON.stringify(MOCK[fn](...args))))}catch(e){rej(e.message)}},150);return;}
@@ -287,7 +305,7 @@ const G=id=>S.d.groups.find(g=>g.GroupID===id)||{};
 const gName=id=>G(id).Name||'';
 const leadersTxt=l=>String(l||'').split(',').map(x=>x.trim()).filter(Boolean).join(' / ');
 const tag=sv=>'<span class="tag '+(sv==='CH'?'CH':'EN')+'">'+(sv==='CH'?'CN':'EN')+'</span>';
-function sgBlock(gOrId,noLeaders){const g=typeof gOrId==='string'?G(gOrId):gOrId;return '<div class="t">'+esc(g.Name||'')+tag(g.Service)+'</div>'+(noLeaders||!g.Leaders?'':'<div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div>');}
+function sgBlock(gOrId,noLeaders){const g=typeof gOrId==='string'?G(gOrId):gOrId;const nm=esc(g.Name||'');const click=S.d&&['ADMIN','COORD'].indexOf(S.d.role)>-1;return '<div class="t">'+(click?'<span class="sgname" onclick="event.stopPropagation();sgModal(\''+g.GroupID+'\')">'+nm+'</span>':nm)+tag(g.Service)+'</div>'+(noLeaders||!g.Leaders?'':'<div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div>');}
 const myName=()=>store('name')||'';
 const setMyName=n=>{if(n)store('name',n);};
 const stChip=s=>'<span class="chip '+({CLOSED:'ok',PENDING:'warn',ESCALATED:'bad',RESPONDED:'warn',NA:'grey'}[s]||'')+'">'+t('st_'+s)+'</span>';
@@ -484,7 +502,8 @@ function vDone(){perInit();const ms=perMonths();const l=S.d.reports.filter(r=>r.
 
 /* ======================= COORDINATOR / ADMIN ======================= */
 function langFilterUI(){if(!S.d||(S.d.role!=='ADMIN'&&!(S.d.role==='COORD'&&S.d.scope==='ALL')))return '';const v=S.sub.lf||'ALL';return '<select onchange="S.sub.lf=this.value;render()">'+['ALL','EN','CH'].map(k=>'<option value="'+k+'"'+(v===k?' selected':'')+'>'+t('svc_'+k)+'</option>').join('')+'</select>';}
-function scopedGroups(){const v=S.sub.lf||'ALL';return S.d.groups.filter(g=>String(g.Active).toUpperCase()!=='FALSE'&&g.Active!==false&&(v==='ALL'||g.Service===v)).sort((a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||(a.Sort-b.Sort));}
+const byName=(a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||String(a.Name).localeCompare(String(b.Name),undefined,{sensitivity:'base'});
+function scopedGroups(){const v=S.sub.lf||'ALL';return S.d.groups.filter(g=>String(g.Active).toUpperCase()!=='FALSE'&&g.Active!==false&&(v==='ALL'||g.Service===v)).sort(byName);}
 function periodData(){const ms=perMonths(),gs=scopedGroups(),ids=gs.map(g=>g.GroupID);const rs=S.d.reports.filter(r=>ids.indexOf(r.GroupID)>-1&&ms.indexOf(String(r.MeetingDate).slice(0,7))>-1);return {ms,gs,rs};}
 function vDash(){
  perInit();const {ms,gs,rs}=periodData();const meet=rs.filter(r=>r.Kind!=='NONE');
@@ -539,7 +558,7 @@ function vNewcomers(list){
  return '<select style="margin-bottom:6px" onchange="S.sub.ncf=this.value;render()">'+['NEW','ASSIGNED','JOINED','NOT_JOINING'].map(k=>'<option value="'+k+'"'+(f===k?' selected':'')+'>'+t('nc_'+k)+' ('+all.filter(n=>n.Status===k).length+')</option>').join('')+'</select>'+
  '<div><div class="list">'+(l.length?l.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+' <span class="chip grey">'+t(n.Service)+'</span></div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+' · '+fmtDate(n.At)+'</div><div class="s">'+(n.GroupID?'→ '+esc(gName(n.GroupID))+tag(G(n.GroupID).Service):(n.PrefGroupID?t('prefSG')+': '+esc(gName(n.PrefGroupID)):t('suggest')))+'</div></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
 }
-function ncModal(id){const n=S.d.newcomers.find(x=>x.NcID===id);const gs=S.d.groups.filter(g=>g.Service===n.Service&&String(g.Active).toUpperCase()!=='FALSE');
+function ncModal(id){const n=S.d.newcomers.find(x=>x.NcID===id);const gs=S.d.groups.filter(g=>g.Service===n.Service&&String(g.Active).toUpperCase()!=='FALSE').sort(byName);
  openModal('<h2>'+esc(n.Name)+'</h2><div class="kv"><div>'+t('phone')+'</div><div><a href="'+waLink(n.Contact)+'" target="_blank" rel="noopener">'+esc(n.Contact)+'</a></div><div>'+t('service')+'</div><div>'+t(n.Service)+'</div><div>'+t('area')+'</div><div>'+esc(n.Area||'—')+'</div><div>'+t('prefSG')+'</div><div>'+esc(n.PrefGroupID?gName(n.PrefGroupID):t('suggest'))+'</div><div>'+t('notes')+'</div><div>'+esc(n.Notes||'—')+'</div><div>'+t('referredBy')+'</div><div>'+esc(n.ReferredBy||'—')+'</div><div></div><div class="tiny muted">'+fmtDT(n.At)+(n.UpdatedBy?' · '+esc(n.UpdatedBy):'')+'</div></div>'+
  '<label>'+t('chooseSG')+'</label><select id="ng">'+gs.map(g=>'<option value="'+g.GroupID+'"'+((n.GroupID||n.PrefGroupID)===g.GroupID?' selected':'')+'>'+esc(g.Name)+' – '+esc(g.Leaders)+'</option>').join('')+'</select>'+
  '<button class="btn block" onclick="ncSet(\''+id+'\',\'ASSIGNED\',this)">'+t('assign')+'</button><div class="row-end"><button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NOT_JOINING\',this)">'+t('notJoining')+'</button>'+(n.Status!=='NEW'?'<button class="btn ghost sm" onclick="ncSet(\''+id+'\',\'NEW\',this)">'+t('backToNew')+'</button>':'')+'<button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');}
@@ -549,20 +568,30 @@ function vSchedules(){const gs=scopedGroups();const gid=S.sub.sg||(gs[0]||{}).Gr
  '<div class="card">'+schedTable(s)+'</div><button class="btn block" onclick="S.sched=loadSched(\''+gid+'\',\''+q+'\');printSched()">'+t('savePdf')+'</button>';}
 function schedTable(s){return '<div class="scroll"><table class="grid" style="width:100%"><tr><th>'+t('sDate')+'</th><th>'+t('sHost')+'</th><th>'+t('sTeacher')+'</th><th>'+t('sWorship')+'</th><th>'+t('sNote')+'</th></tr>'+qMonths(s.q).map(m=>'<tr><td colspan="5" style="text-align:left;background:#faf6ec;font-weight:700">'+mLong(m)+'</td></tr>'+s.slots.filter(x=>x.m===m).map(x=>'<tr><td>'+(x.date?fmtDate(x.date):'<span class="muted">'+t('meeting'+x.n)+'</span>')+'</td><td>'+esc(x.host)+'</td><td>'+esc(x.teacher)+'</td><td>'+esc(x.worship)+'</td><td>'+esc(x.note)+'</td></tr>').join('')).join('')+'</table></div>'+(s.at?'<div class="tiny muted" style="margin-top:6px">'+t('lastSaved')+': '+esc(s.by)+' · '+fmtDT(s.at)+'</div>':'');}
 
+function sgModal(gid){const g=G(gid);const ms=(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).sort((a,b)=>(a.Type===b.Type?0:a.Type==='KID'?1:-1)||a.Name.localeCompare(b.Name));
+ const ad=ms.filter(m=>m.Type!=='KID'),kd=ms.filter(m=>m.Type==='KID');const last=S.d.reports.filter(r=>r.GroupID===gid).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate)).slice(0,4);
+ openModal('<h2 style="margin-bottom:2px">'+esc(g.Name)+tag(g.Service)+'</h2><div class="sgl" style="margin-bottom:12px">'+esc(leadersTxt(g.Leaders))+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div>'+
+ '<div class="sec" style="margin-top:4px">'+t('members')+' · '+ad.length+' '+t('adults')+(kd.length?' · '+kd.length+' '+t('kids'):'')+'</div>'+
+ (ms.length?'<div class="tiles2" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">'+ms.map(m=>'<div class="tile" style="cursor:default;padding:7px 10px"><div class="t" style="font-weight:500">'+esc(m.Name)+(m.Type==='KID'?' <span class="chip grey">'+t('kid')+'</span>':'')+'</div>'+(m.Phone?'<div class="n">'+esc(m.Phone)+'</div>':'')+'</div>').join('')+'</div>':'<div class="muted small">'+t('noMembersAdmin')+'</div>')+
+ (last.length?'<div class="sec">'+t('recentMeetings')+'</div><div class="list">'+last.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t" style="font-weight:500">'+fmtDate(r.MeetingDate)+'</div><div class="s">'+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total)+'</div></div><div class="right">'+(r.Kind==='NONE'?'':rm(r.Offering)+' ')+stChip(r.Status)+'</div></div>').join('')+'</div>':'')+
+ '<div class="row-end">'+(S.d.role==='ADMIN'?'<button class="btn ghost sm" onclick="sgForm(\''+gid+'\')">'+t('edit')+'</button>':'')+'<button class="btn sm" onclick="closeModal()">'+t('close')+'</button></div>');}
+
 /* ======================= ADMIN: manage ======================= */
 function base(){return window.__BASE__||(location.origin+location.pathname);}
 function vManage(){
  const m=S.sub.mg||'sgs';
  let h='<div class="seg"><button class="'+(m==='sgs'?'on':'')+'" onclick="S.sub.mg=\'sgs\';render()">'+t('sgs')+'</button><button class="'+(m==='links'?'on':'')+'" onclick="S.sub.mg=\'links\';render()">'+t('links')+'</button><button class="'+(m==='bk'?'on':'')+'" onclick="S.sub.mg=\'bk\';render()">'+t('backups')+'</button></div>';
  if(m==='bk')return h+vBackups()+'<button class="btn ghost block" onclick="logout()">'+t('logout')+'</button>';
- if(m==='sgs'){const gs=S.d.groups.slice().sort((a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||(a.Sort-b.Sort));
-  h+='<button class="btn block" style="margin:0 0 12px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t(sv)+'</div><div class="card"><div class="list">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="it" onclick="sgForm(\''+g.GroupID+'\')"><div class="main"><div class="t">'+esc(g.Name)+tag(g.Service)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="sgl">'+esc(leadersTxt(g.Leaders))+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div></div></div>').join('')+'</div></div>').join('');
+ if(m==='sgs'){const gs=S.d.groups.slice().sort(byName);
+  const mc=gid=>(S.d.members||[]).filter(m=>m.GroupID===gid&&String(m.Active).toUpperCase()!=='FALSE'&&m.Active!==false).length;
+  h+='<button class="btn block" style="margin:0 0 4px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t('svc_'+sv)+' · '+gs.filter(g=>g.Service===sv).length+'</div><div class="tiles2">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="tile" onclick="sgModal(\''+g.GroupID+'\')"><div class="t">'+esc(g.Name)+tag(g.Service)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div><div class="n">'+t('members')+': '+mc(g.GroupID)+'</div></div>').join('')+'</div>').join('');
  }else{
-  const L=S.d.links,row=(label,url,key)=>'<div class="it" style="cursor:default;display:block"><div class="t small">'+esc(label)+'</div><div class="tiny muted" style="word-break:break-all">'+esc(url)+'</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn ghost sm" onclick="copyTxt(\''+esc(url)+'\')">'+t('copy')+'</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'">'+t('whatsapp')+'</a>'+(key?'<button class="btn ghost sm" onclick="regen(\''+key+'\',this)">'+t('newLink')+'</button>':'')+'</div></div>';
-  const u=k=>base()+'?k='+k;
-  h+='<div class="note">'+t('linkNote')+'</div><div class="sec">'+t('joinForm')+'</div><div class="card"><div class="list">'+row(t('joinEN'),base()+'?p=join&lang=en')+row(t('joinZH'),base()+'?p=join&lang=zh')+'</div></div>';
-  [['ACCOUNTS',t('ACCOUNTS')],['COORD',t('COORD')],['LEADER',t('LEADER')]].forEach(([r,lab])=>{const ls=L.filter(x=>x.Role===r);if(!ls.length)return;
-   h+='<div class="sec">'+lab+'</div><div class="card"><div class="list">'+ls.map(x=>row(x.Label,u(x.Key),x.Key)).join('')+'</div></div>';});
+  const L=S.d.links,row=(label,url,key)=>'<div class="lnk"><div class="t">'+esc(label)+'</div><div class="u">'+esc(url)+'</div><div class="b"><button class="btn ghost sm" onclick="copyTxt(\''+esc(url)+'\')">'+t('copy')+'</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'">'+t('whatsapp')+'</a>'+(key?'<button class="btn ghost sm" onclick="regen(\''+key+'\',this)">'+t('newLink')+'</button>':'')+'</div></div>';
+  const u=k=>base()+'?k='+k;const wrap=x=>'<div class="tiles2" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">'+x+'</div>';
+  h+='<div class="note">'+t('linkNote')+'</div><div class="sec">'+t('joinForm')+'</div>'+wrap(row(t('joinEN'),base()+'?p=join&lang=en')+row(t('joinZH'),base()+'?p=join&lang=zh'));
+  [['ACCOUNTS',t('ACCOUNTS')],['COORD',t('COORD')],['LEADER',t('LEADER')]].forEach(([r,lab])=>{let ls=L.filter(x=>x.Role===r);if(!ls.length)return;
+   if(r==='LEADER')ls=ls.map(x=>({x:x,g:G(x.Scope)})).sort((a,b)=>byName(a.g,b.g)).map(o=>o.x);
+   h+='<div class="sec">'+lab+'</div>'+wrap(ls.map(x=>row(r==='LEADER'?(G(x.Scope).Name||x.Label):x.Label,u(x.Key),x.Key).replace('<div class="t">'+esc(G(x.Scope).Name||'')+'</div>','<div class="t">'+esc(G(x.Scope).Name||'')+tag(G(x.Scope).Service)+'</div>')).join(''));});
  }
  return h;
 }
@@ -576,8 +605,8 @@ function vBackups(){
 async function bkNow(btn){busy(btn,1);try{await api('backupNow');toast(t('saved'));BK=null;render();}catch(e){toast(e,1);busy(btn,0);}}
 async function bkWeekly(btn,on){busy(btn,1);try{await api('setWeeklyBackup',on);BK=null;render();}catch(e){toast(e,1);busy(btn,0);}}
 function sgForm(id){const g=S.d.groups.find(x=>x.GroupID===id)||{Service:'EN',Active:true,Sort:99};const on=String(g.Active).toUpperCase()!=='FALSE'&&g.Active!==false;
- openModal('<h2>'+(id?esc(g.Name):t('addSG'))+'</h2><label>'+t('service')+'</label><select id="gs"><option value="EN">'+t('EN')+'</option><option value="CH"'+(g.Service==='CH'?' selected':'')+'>'+t('CH')+'</option></select><label>'+t('name')+'</label><input id="gn" value="'+esc(g.Name||'')+'"><label>'+t('leaders')+'</label><input id="gl" value="'+esc(g.Leaders||'')+'" placeholder="Name 1, Name 2"><label>'+t('location')+'</label><input id="glo" value="'+esc(g.Location||'')+'"><label>'+t('poolUrl')+'</label><input id="gp" value="'+esc(g.PoolFundUrl||'')+'" placeholder="https://…"><div class="grid2"><div><label>'+t('sort')+'</label><input id="go" type="number" value="'+esc(g.Sort)+'"></div><div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:0"><input id="ga" type="checkbox" style="width:20px;min-height:0"'+(on?' checked':'')+'>'+t('active')+'</label></div></div><div class="row-end"><button class="btn ghost sm" onclick="closeModal()">'+t('cancel')+'</button><button class="btn sm" onclick="saveSG(\''+(id||'')+'\',this)">'+t('save')+'</button></div>');}
-async function saveSG(id,btn){busy(btn,1);try{await api('saveGroup',{GroupID:id,Service:val('gs'),Name:val('gn'),Leaders:val('gl'),Location:val('glo'),PoolFundUrl:val('gp'),Sort:val('go'),Active:document.getElementById('ga').checked});closeModal();toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
+ openModal('<h2>'+(id?esc(g.Name):t('addSG'))+'</h2><label>'+t('service')+'</label><select id="gs"><option value="EN">'+t('EN')+'</option><option value="CH"'+(g.Service==='CH'?' selected':'')+'>'+t('CH')+'</option></select><label>'+t('name')+'</label><input id="gn" value="'+esc(g.Name||'')+'"><label>'+t('leaders')+'</label><input id="gl" value="'+esc(g.Leaders||'')+'" placeholder="e.g. Mary Jane, Agnes"><label>'+t('location')+'</label><input id="glo" value="'+esc(g.Location||'')+'"><label>'+t('poolUrl')+'</label><input id="gp" value="'+esc(g.PoolFundUrl||'')+'" placeholder="https://…"><label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="ga" type="checkbox" style="width:20px;min-height:0"'+(on?' checked':'')+'>'+t('active')+'</label><div class="row-end"><button class="btn ghost sm" onclick="closeModal()">'+t('cancel')+'</button><button class="btn sm" onclick="saveSG(\''+(id||'')+'\',this)">'+t('save')+'</button></div>');}
+async function saveSG(id,btn){busy(btn,1);try{await api('saveGroup',{GroupID:id,Service:val('gs'),Name:val('gn'),Leaders:val('gl'),Location:val('glo'),PoolFundUrl:val('gp'),Sort:(S.d.groups.find(x=>x.GroupID===id)||{}).Sort||99,Active:document.getElementById('ga').checked});closeModal();toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
 async function regen(k,btn){if(!confirm(t('confirmRegen')))return;busy(btn,1);try{const r=await api('regenLink',k);toast(t('saved'));await refresh();}catch(e){toast(e,1);busy(btn,0);}}
 async function copyTxt(s){try{await navigator.clipboard.writeText(s);toast(t('copied'));}catch(e){prompt('',s);}}
 
@@ -588,23 +617,28 @@ async function vJoin(){
  const app=document.getElementById('app');
  if(!PUB){app.innerHTML='<div class="center"><div class="skel"></div></div>';try{PUB=await call('publicGroups');}catch(e){PUB=[];}}
  const svc=S.sub.jsvc||'';
- app.innerHTML='<div style="max-width:520px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px"><img src="'+LOGO+'" style="height:44px" alt="Tabernacle of Worship"><button class="btn ghost sm" onclick="toggleLang()">'+(S.lang==='en'?'中文':'English')+'</button></div>'+
- (S.sub.jdone?'<div class="card" style="text-align:center;padding:30px 16px"><div style="font-size:40px">🙏</div><h2>'+t('thanks')+'</h2></div>':
+ app.innerHTML='<div style="max-width:520px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px"><img src="'+LOGO+'" style="height:62px" alt="Tabernacle of Worship"><button class="btn ghost sm" onclick="toggleLang()">'+(S.lang==='en'?'中文':'English')+'</button></div>'+
+ (S.sub.jdone?'<div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:34px">🙏</div><p style="font-size:15px;font-weight:500;margin:8px 0 0">'+t('thanks')+'</p></div>':
  '<div class="card"><h2 style="margin:0 0 4px">'+t('joinTitle')+'</h2><p class="small muted" style="margin:0 0 6px">'+t('joinSub')+'</p>'+
- '<label>'+t('name')+' *</label><input id="jn"><label>'+t('yourContact')+' *</label><input id="jc" inputmode="tel" placeholder="012-345 6789">'+
+ '<label>'+t('name')+' *</label><input id="jn"><label>'+t('yourContact')+' *</label><input id="jc" inputmode="tel" placeholder="'+t('egPhone')+'">'+
  '<label>'+t('preferredService')+' *</label><div class="seg"><button class="'+(svc==='EN'?'on':'')+'" onclick="jSvc(\'EN\')">'+t('svcEN')+'</button><button class="'+(svc==='CH'?'on':'')+'" onclick="jSvc(\'CH\')">'+t('svcCH')+'</button></div>'+
- '<label>'+t('whereLive')+'</label><input id="ja">'+
- (svc?'<label>'+t('whichSG')+'</label><select id="jg"><option value="">'+t('notSure')+'</option>'+PUB.filter(g=>g.Service===svc).map(g=>'<option value="'+g.GroupID+'">'+esc(g.Name)+'</option>').join('')+'</select>':'')+
- '<label>'+t('anything')+'</label><textarea id="jt"></textarea><label>'+t('whoSent')+'</label><input id="jr"><input id="jw" class="hidden" tabindex="-1" autocomplete="off">'+
+ '<label>'+t('whereLive')+'</label><input id="ja" placeholder="'+t('egArea')+'">'+
+ (svc?'<label>'+t('whichSG')+'</label><select id="jg"><option value="">'+t('notSure')+'</option>'+PUB.filter(g=>g.Service===svc).sort((a,b)=>String(a.Name).localeCompare(String(b.Name))).map(g=>'<option value="'+g.GroupID+'">'+esc(g.Name)+'</option>').join('')+'</select>':'')+
+ '<label>'+t('whichDay')+'</label><div class="tiny muted" style="margin:-2px 0 6px">'+t('dayHint')+'</div><div class="seg">'+['TUE','WED','ANY','ONLINE'].map(d=>'<button class="'+(S.sub.jday===d?'on':'')+'" onclick="jKeep(()=>S.sub.jday=\''+d+'\')">'+t('day_'+d)+'</button>').join('')+'</div>'+
+ '<label>'+t('anything')+'</label><textarea id="jt" style="min-height:54px" placeholder="'+t('egNotes')+'"></textarea><label>'+t('whoSent')+'</label><input id="jr" placeholder="'+t('egRef')+'"><input id="jw" class="hidden" tabindex="-1" autocomplete="off">'+
  '<button class="btn block" onclick="sendJoin(this)">'+t('sendJoin')+'</button></div>')+'</div>';
 }
-function jSvc(s){const keep={n:val('jn'),c:val('jc'),a:val('ja'),t:val('jt'),r:val('jr')};S.sub.jsvc=s;vJoin().then(()=>{document.getElementById('jn').value=keep.n;document.getElementById('jc').value=keep.c;document.getElementById('ja').value=keep.a;document.getElementById('jt').value=keep.t;document.getElementById('jr').value=keep.r;});}
-async function sendJoin(btn){busy(btn,1);try{await call('submitNewcomer',{Name:val('jn'),Contact:val('jc'),Service:S.sub.jsvc||'',Area:val('ja'),PrefGroupID:val('jg'),Notes:val('jt'),ReferredBy:val('jr'),website:val('jw')});S.sub.jdone=1;vJoin();}catch(e){toast(e,1);busy(btn,0);}}
+function jKeep(fn){const ids=['jn','jc','ja','jt','jr','jg'],keep={};ids.forEach(i=>keep[i]=val(i));fn();vJoin().then(()=>ids.forEach(i=>{const e=document.getElementById(i);if(e&&keep[i])e.value=keep[i];}));}
+function jSvc(s){jKeep(()=>S.sub.jsvc=s);}
+async function sendJoin(btn){busy(btn,1);try{await call('submitNewcomer',{Name:val('jn'),Contact:val('jc'),Service:S.sub.jsvc||'',Area:val('ja'),PrefGroupID:val('jg'),Notes:[S.sub.jday?T.en['day_'+S.sub.jday].replace(/^/,'Prefers: '):'',val('jt')].filter(Boolean).join(' · '),ReferredBy:val('jr'),website:val('jw')});S.sub.jdone=1;vJoin();}catch(e){toast(e,1);busy(btn,0);}}
 
 /* ======================= PDF (print) ======================= */
 function printDoc(title,body,landscape){
  document.getElementById('pagecss').textContent='@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:12mm}';
- document.getElementById('print').innerHTML='<div class="p-doc"><div class="p-hd"><img src="'+LOGO+'" style="height:40px"><div style="text-align:right"><h1>'+esc(title)+'</h1><div class="p-m">'+t('church')+' · '+t('app')+' · '+fmtDT(nowLocal())+'</div></div></div>'+body+'</div>';
+ document.getElementById('print').innerHTML='<div class="p-doc"><div class="p-hd"><img src="'+LOGO+'" style="height:58px"><div style="text-align:right"><div class="p-ch">'+t('church')+' · '+t('app')+'</div><h1>'+esc(title)+'</h1><div class="p-m">'+t('printed')+' '+fmtDT(nowLocal())+'</div></div></div>'+body+'</div>';
+ // repeat column headings on every page: move leading heading rows into <thead>
+ document.querySelectorAll('#print table').forEach(tb=>{const rows=[...tb.rows];const head=[];for(const r of rows){if(r.cells.length&&[...r.cells].every(c=>c.tagName==='TH'))head.push(r);else break;}
+  if(head.length&&!tb.tHead){const th=tb.createTHead();head.forEach(r=>th.appendChild(r));}});
  setTimeout(()=>window.print(),60);
 }
 function printReport(id){const r=S.d.reports.find(x=>x.ReportID===id);const g=G(r.GroupID);
@@ -674,7 +708,7 @@ const MOCK=(()=>{
   boot(k){const l=who(k);const gs=db.groups.filter(g=>ok(l,g)),ids=gs.map(g=>g.GroupID),inG=x=>ids.indexOf(x.GroupID)>-1;
    const o={role:l.Role,scope:l.Scope,label:l.Label,groups:gs.map(g=>Object.assign({},g,l.Role==='LEADER'?{}:{PoolFundUrl:undefined})),reports:db.reports.filter(inG)};
    if(l.Role==='LEADER'){o.members=db.members.filter(inG);o.schedules=db.schedules.filter(inG);o.newcomers=db.newcomers.filter(x=>x.GroupID===l.Scope&&(x.Status==='ASSIGNED'||x.Status==='JOINED'));}
-   if(l.Role==='COORD'||l.Role==='ADMIN'){o.schedules=db.schedules.filter(inG);o.newcomers=db.newcomers.filter(x=>l.Role==='ADMIN'||x.Service===l.Scope);o.memberCounts={};db.members.filter(inG).forEach(m=>o.memberCounts[m.GroupID]=(o.memberCounts[m.GroupID]||0)+1);}
+   if(l.Role==='COORD'||l.Role==='ADMIN'){o.schedules=db.schedules.filter(inG);o.newcomers=db.newcomers.filter(x=>l.Role==='ADMIN'||x.Service===l.Scope);o.members=db.members.filter(inG);o.memberCounts={};db.members.filter(inG).forEach(m=>o.memberCounts[m.GroupID]=(o.memberCounts[m.GroupID]||0)+1);}
    if(l.Role==='ADMIN'){o.groups=db.groups;o.links=db.links;}return o;},
   publicGroups(){return db.groups.filter(g=>g.Active).map(g=>({GroupID:g.GroupID,Service:g.Service,Name:g.Name}));},
   submitNewcomer(d){if(!d.Name)throw new Error('Please fill in your name.');if(String(d.Contact).replace(/\D/g,'').length<8)throw new Error('Please fill in a valid contact number.');if(!d.Service)throw new Error('Please choose a service.');db.newcomers.push(Object.assign({NcID:nid('N'),At:now(),Status:'NEW',GroupID:''},d));return{ok:true};},
