@@ -61,6 +61,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-co
 @media(min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 .kpi .l{font-size:11.5px;color:var(--muted)}.kpi .v{font-size:20px;font-weight:700;line-height:1.3}.kpi.hl{background:var(--hdr);color:#fff;border:0}.kpi.hl .l{color:rgba(255,255,255,.75)}
+.tag{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.4px;padding:1px 6px;border-radius:5px;vertical-align:2px;margin-left:5px;line-height:15px}
+.tag.EN{background:#e4eef0;color:#2f6f7a}.tag.CH{background:#f6e7e2;color:#a1453a}
+.sgl{font-size:11.5px;color:#9a9486;font-weight:400;line-height:1.35;margin-top:1px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 @media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px 12px;text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s;user-select:none}
@@ -282,6 +285,9 @@ function openModal(h){document.getElementById('sheet').innerHTML=h;document.getE
 function closeModal(){document.getElementById('modal').classList.add('hidden');}
 const G=id=>S.d.groups.find(g=>g.GroupID===id)||{};
 const gName=id=>G(id).Name||'';
+const leadersTxt=l=>String(l||'').split(',').map(x=>x.trim()).filter(Boolean).join(' / ');
+const tag=sv=>'<span class="tag '+(sv==='CH'?'CH':'EN')+'">'+(sv==='CH'?'CN':'EN')+'</span>';
+function sgBlock(gOrId,noLeaders){const g=typeof gOrId==='string'?G(gOrId):gOrId;return '<div class="t">'+esc(g.Name||'')+tag(g.Service)+'</div>'+(noLeaders||!g.Leaders?'':'<div class="sgl">'+esc(leadersTxt(g.Leaders))+'</div>');}
 const myName=()=>store('name')||'';
 const setMyName=n=>{if(n)store('name',n);};
 const stChip=s=>'<span class="chip '+({CLOSED:'ok',PENDING:'warn',ESCALATED:'bad',RESPONDED:'warn',NA:'grey'}[s]||'')+'">'+t('st_'+s)+'</span>';
@@ -396,7 +402,7 @@ function reportDetailHTML(r){
 function openReport(id){
  const r=S.d.reports.find(x=>x.ReportID===id);if(!r)return;const role=S.d.role;
  const editable=role==='LEADER'&&['PENDING','NA'].indexOf(r.Status)>-1;
- let h='<h2>'+esc(gName(r.GroupID))+'</h2>'+reportDetailHTML(r);
+ let h='<h2 style="margin-bottom:2px">'+esc(gName(r.GroupID))+tag(G(r.GroupID).Service)+'</h2><div class="sgl" style="margin-bottom:10px">'+esc(leadersTxt(G(r.GroupID).Leaders))+'</div>'+reportDetailHTML(r);
  if((role==='LEADER'||role==='ADMIN')&&r.Status==='ESCALATED'){
   h+='<div class="card" style="margin-top:14px;background:#fff8f2"><h3>'+t('respondTitle')+'</h3><select id="ro" onchange="document.getElementById(\'roa\').style.display=this.value===\'PASSED\'?\'none\':\'block\'">'+['COUNT_ERROR','TOPUP','PASSED','OTHER'].map(o=>'<option value="'+o+'">'+t('o_'+o)+'</option>').join('')+'</select>'+
    '<div id="roa"><label>'+t('correctAmt')+' / '+t('topupAmt')+'</label><input id="ra" type="number" inputmode="decimal"></div><label>'+t('whenDate')+'</label><input id="rd" type="date"><label>'+t('explain')+'</label><textarea id="rn"></textarea><label>'+t('yourName')+'</label><input id="rnm" value="'+esc(myName())+'">'+
@@ -452,7 +458,7 @@ async function ncLeader(id,st,btn){busy(btn,1);try{await api('assignNewcomer',id
 function vFund(){const g=G(S.d.scope);return '<div class="card" style="text-align:center;padding:26px 16px">'+icon('fund').replace('<svg','<svg style="width:46px;height:46px;color:var(--gold)"')+'<p class="small muted">'+t('fundNote')+'</p>'+(g.PoolFundUrl?'<a class="btn block" href="'+esc(g.PoolFundUrl)+'" target="_blank" rel="noopener">'+t('openFund')+' ↗</a>':'<div class="note">'+t('noFund')+'</div>')+'</div>';}
 
 /* ======================= ACCOUNTS ======================= */
-function acctCard(r){return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+' <span class="chip grey">'+t(G(r.GroupID).Service)+'</span></div><div class="s">'+fmtDate(r.MeetingDate)+' · '+esc(r.Witness1)+' / '+esc(r.Witness2)+'</div></div><div class="right"><b>'+rm(r.Offering)+'</b><div>'+stChip(r.Status)+'</div></div></div>';}
+function acctCard(r){return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main">'+sgBlock(r.GroupID)+'<div class="s">'+fmtDate(r.MeetingDate)+' · '+esc(r.Witness1)+' / '+esc(r.Witness2)+'</div></div><div class="right"><b>'+rm(r.Offering)+'</b><div>'+stChip(r.Status)+'</div></div></div>';}
 function acctButtons(r){
  if(['PENDING','RESPONDED','ESCALATED'].indexOf(r.Status)<0)return '';
  const lab1=r.Status==='PENDING'?t('btnReceived'):t('closeIt'),lab2=r.Status==='PENDING'?t('btnEscalate'):t('escalateAgain');
@@ -468,7 +474,7 @@ function vQueries(list){
  const inDash=!!list;const l=(list||S.d.reports.filter(r=>r.Status==='ESCALATED'||r.Status==='RESPONDED')).slice().sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
  if(!l.length)return '<div class="okbox">'+t('noQueries')+'</div>';
  const need=l.filter(r=>r.Status==='RESPONDED'),wait=l.filter(r=>r.Status==='ESCALATED');
- const blk=(title,arr)=>arr.length?'<div class="sec">'+title+' ('+arr.length+')</div><div class="'+(inDash?'':'card')+'"><div class="list">'+arr.map(r=>{const last=(r.Thread||[]).slice(-1)[0]||{};return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+'</div><div class="s">'+fmtDate(r.MeetingDate)+' · '+t('reported')+' '+rm(r.Offering)+' · '+t('received')+' '+rm(r.AcctAmount)+'</div><div class="s">“'+esc(last.note||(last.option?t('o_'+last.option):''))+'”</div></div><div class="right">'+stChip(r.Status)+'</div></div>';}).join('')+'</div></div>':'';
+ const blk=(title,arr)=>arr.length?'<div class="sec">'+title+' ('+arr.length+')</div><div class="'+(inDash?'':'card')+'"><div class="list">'+arr.map(r=>{const last=(r.Thread||[]).slice(-1)[0]||{};return '<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main">'+sgBlock(r.GroupID)+'<div class="s">'+fmtDate(r.MeetingDate)+' · '+t('reported')+' '+rm(r.Offering)+' · '+t('received')+' '+rm(r.AcctAmount)+'</div><div class="s">“'+esc(last.note||(last.option?t('o_'+last.option):''))+'”</div></div><div class="right">'+stChip(r.Status)+'</div></div>';}).join('')+'</div></div>':'';
  return blk(S.d.role==='ACCOUNTS'?t('needsYou'):t('st_RESPONDED'),need)+blk(t('waitLeader'),wait);
 }
 function vDone(){perInit();const ms=perMonths();const l=S.d.reports.filter(r=>r.Status==='CLOSED'&&ms.indexOf(String(r.MeetingDate).slice(0,7))>-1).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
@@ -495,7 +501,7 @@ function vDash(){
  const perSG=key=>gs.map(g=>{const r=rs.filter(x=>x.GroupID===g.GroupID);const m=r.filter(x=>x.Kind!=='NONE');const a=m.reduce((s,x)=>s+Number(x.Total||0),0);
   return {g:g,n:m.length,a:a,avg:m.length?Math.round(a/m.length*10)/10:0,v:m.reduce((s,x)=>s+Number(x.VisitorCount||0),0),o:r.reduce((s,x)=>s+Number(x.Offering||0),0),rc:r.filter(x=>x.Status==='CLOSED').reduce((s,x)=>s+Number(x.AcctAmount||x.Offering||0),0)};});
  const tbl=(heads,rows,tot)=>'<table class="mini"><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.join('')+(tot||'')+'</table>';
- const sgCell=g=>'<td>'+esc(g.Name)+(v==='ALL'?' <span class="tiny muted">'+t(g.Service)+'</span>':'')+'</td>';
+ const sgCell=g=>'<td>'+sgBlock(g)+'</td>';
  let body='',title='';
  if(dk==='attend'||dk==='avg'){title=dk==='attend'?t('k_attend'):t('k_avg');
   const mx=Math.max(1,...ms.map(m=>meet.filter(r=>r.MeetingDate.slice(0,7)===m).reduce((s,r)=>s+Number(r.Total||0),0)));
@@ -503,14 +509,14 @@ function vDash(){
   const L=perSG().sort((a,b)=>dk==='avg'?b.avg-a.avg:0);
   body+=tbl([t('sgs'),t('k_meetings'),t('total'),t('k_avg')],L.map(x=>'<tr>'+sgCell(x.g)+'<td>'+x.n+'</td><td>'+x.a+'</td><td>'+x.avg+'</td></tr>'),'<tr class="tot"><td>'+t('total')+'</td><td>'+meet.length+'</td><td>'+att+'</td><td>'+(meet.length?Math.round(att/meet.length*10)/10:0)+'</td></tr>');}
  else if(dk==='meetings'){title=t('k_meetings');const L=rs.slice().sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
-  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+'</div><div class="s">'+fmtDate(r.MeetingDate)+' · '+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total)+'</div></div><div class="right">'+(r.Kind==='NONE'?'':'<div>'+rm(r.Offering)+'</div>')+stChip(r.Status)+'</div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
+  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main">'+sgBlock(r.GroupID)+'<div class="s">'+fmtDate(r.MeetingDate)+' · '+(r.Kind==='NONE'?esc(reasonTxt(r)):t('total')+' '+r.Total)+'</div></div><div class="right">'+(r.Kind==='NONE'?'':'<div>'+rm(r.Offering)+'</div>')+stChip(r.Status)+'</div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
  else if(dk==='visitors'){title=t('k_visitors');const L=meet.filter(r=>Number(r.VisitorCount)>0).sort((a,b)=>b.MeetingDate.localeCompare(a.MeetingDate));
-  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main"><div class="t">'+esc(gName(r.GroupID))+' · '+fmtDate(r.MeetingDate)+'</div><div class="s">'+((r.Visitors||[]).length?r.Visitors.map(esc).join(', '):r.VisitorCount+' '+t('visitorsCount'))+'</div></div><div class="right"><b>'+r.VisitorCount+'</b></div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
+  body='<div class="list">'+(L.length?L.map(r=>'<div class="it" onclick="openReport(\''+r.ReportID+'\')"><div class="main">'+sgBlock(r.GroupID)+'<div class="s">'+fmtDate(r.MeetingDate)+'</div><div class="s">'+((r.Visitors||[]).length?r.Visitors.map(esc).join(', '):r.VisitorCount+' '+t('visitorsCount'))+'</div></div><div class="right"><b>'+r.VisitorCount+'</b></div></div>').join(''):'<div class="muted small">—</div>')+'</div>';}
  else if(dk==='offer'||dk==='recv'){title=dk==='offer'?t('k_offer'):t('k_recv');const L=perSG();
   body=tbl([t('sgs'),t('reported'),t('received'),''],L.map(x=>'<tr>'+sgCell(x.g)+'<td>'+rm(x.o)+'</td><td>'+rm(x.rc)+'</td><td>'+(x.o>x.rc?'<span class="st-wait">•</span>':'<span class="st-ok">✓</span>')+'</td></tr>'),'<tr class="tot"><td>'+t('total')+'</td><td>'+rm(off)+'</td><td>'+rm(recv)+'</td><td></td></tr>');}
  else if(dk==='open'){title=t('k_open');body=openL.length?vQueries(openL):'<div class="okbox" style="margin:0">'+t('noQueries')+'</div>';}
  else if(dk==='nc'){title=t('newcomers');body=vNewcomers(ncs);}
- else if(dk==='missing'){title=t('notReported')+' · '+mLong(cm);body=miss.length?'<div class="list">'+miss.map(g=>'<div class="it" style="cursor:default"><div class="main"><div class="t">'+esc(g.Name)+'</div><div class="s">'+esc(g.Leaders)+'</div></div></div>').join('')+'</div>':'<div class="okbox" style="margin:0">✓</div>';}
+ else if(dk==='missing'){title=t('notReported')+' · '+mLong(cm);body=miss.length?'<div class="list">'+miss.map(g=>'<div class="it" style="cursor:default"><div class="main">'+sgBlock(g)+'</div></div>').join('')+'</div>':'<div class="okbox" style="margin:0">✓</div>';}
  h+='<div class="card detail" id="dt"><div class="dh"><b>'+title+'</b></div>'+body+'</div>';
  return h;
 }
@@ -521,7 +527,7 @@ function gridHTML(forPrint,only){
  let {ms,gs,rs}=periodData();if(only)ms=only;
  let h='<table class="'+(forPrint?'p-t p-g':'grid')+'"><tr><th class="sg" rowspan="2">'+t('sgs')+'</th>'+ms.map(m=>'<th colspan="4">'+mName(m)+'</th>').join('')+'</tr><tr>'+ms.map(()=>'<th colspan="2">'+t('m1')+'</th><th colspan="2">'+t('m2')+'</th>').join('')+'</tr>';
  const totA={},totO={};
- gs.forEach(g=>{h+='<tr><td class="sg">'+esc(g.Name)+(forPrint?'<div class="p-m">'+esc(g.Leaders)+'</div>':'')+'</td>';ms.forEach(m=>{const l=rs.filter(r=>r.GroupID===g.GroupID&&r.MeetingDate.slice(0,7)===m).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
+ gs.forEach(g=>{h+='<tr><td class="sg">'+(forPrint?esc(g.Name)+' <span class="p-m">['+(g.Service==='CH'?'CN':'EN')+']</span><div class="p-m">'+esc(leadersTxt(g.Leaders))+'</div>':sgBlock(g))+'</td>';ms.forEach(m=>{const l=rs.filter(r=>r.GroupID===g.GroupID&&r.MeetingDate.slice(0,7)===m).sort((a,b)=>a.MeetingDate.localeCompare(b.MeetingDate));
   l.forEach(r=>{if(r.Kind!=='NONE'){totA[m]=(totA[m]||0)+Number(r.Total||0);totO[m]=(totO[m]||0)+Number(r.Offering||0);}});
   h+=gridCell(l[0])+gridCell(l[1]);});h+='</tr>';});
  h+='<tr class="tot"><td class="sg">'+t('total')+'</td>'+ms.map(m=>'<td colspan="2">'+(totA[m]||0)+'</td><td colspan="2">'+rm(totO[m]||0)+'</td>').join('')+'</tr></table>';
@@ -531,7 +537,7 @@ function vGrid(){perInit();return '<div class="pagetitle">'+t('reportTitle')+'</
 function vNewcomers(list){
  const f=S.sub.ncf||'NEW';const all=(list||S.d.newcomers||[]).slice().sort((a,b)=>String(b.At).localeCompare(String(a.At)));const l=all.filter(n=>n.Status===f);
  return '<select style="margin-bottom:6px" onchange="S.sub.ncf=this.value;render()">'+['NEW','ASSIGNED','JOINED','NOT_JOINING'].map(k=>'<option value="'+k+'"'+(f===k?' selected':'')+'>'+t('nc_'+k)+' ('+all.filter(n=>n.Status===k).length+')</option>').join('')+'</select>'+
- '<div><div class="list">'+(l.length?l.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+' <span class="chip grey">'+t(n.Service)+'</span></div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+' · '+fmtDate(n.At)+'</div><div class="s">'+(n.GroupID?'→ '+esc(gName(n.GroupID)):(n.PrefGroupID?t('prefSG')+': '+esc(gName(n.PrefGroupID)):t('suggest')))+'</div></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
+ '<div><div class="list">'+(l.length?l.map(n=>'<div class="it" onclick="ncModal(\''+n.NcID+'\')"><div class="main"><div class="t">'+esc(n.Name)+' <span class="chip grey">'+t(n.Service)+'</span></div><div class="s">'+esc(n.Contact)+(n.Area?' · '+esc(n.Area):'')+' · '+fmtDate(n.At)+'</div><div class="s">'+(n.GroupID?'→ '+esc(gName(n.GroupID))+tag(G(n.GroupID).Service):(n.PrefGroupID?t('prefSG')+': '+esc(gName(n.PrefGroupID)):t('suggest')))+'</div></div></div>').join(''):'<div class="muted small">—</div>')+'</div></div>';
 }
 function ncModal(id){const n=S.d.newcomers.find(x=>x.NcID===id);const gs=S.d.groups.filter(g=>g.Service===n.Service&&String(g.Active).toUpperCase()!=='FALSE');
  openModal('<h2>'+esc(n.Name)+'</h2><div class="kv"><div>'+t('phone')+'</div><div><a href="'+waLink(n.Contact)+'" target="_blank" rel="noopener">'+esc(n.Contact)+'</a></div><div>'+t('service')+'</div><div>'+t(n.Service)+'</div><div>'+t('area')+'</div><div>'+esc(n.Area||'—')+'</div><div>'+t('prefSG')+'</div><div>'+esc(n.PrefGroupID?gName(n.PrefGroupID):t('suggest'))+'</div><div>'+t('notes')+'</div><div>'+esc(n.Notes||'—')+'</div><div>'+t('referredBy')+'</div><div>'+esc(n.ReferredBy||'—')+'</div><div></div><div class="tiny muted">'+fmtDT(n.At)+(n.UpdatedBy?' · '+esc(n.UpdatedBy):'')+'</div></div>'+
@@ -550,7 +556,7 @@ function vManage(){
  let h='<div class="seg"><button class="'+(m==='sgs'?'on':'')+'" onclick="S.sub.mg=\'sgs\';render()">'+t('sgs')+'</button><button class="'+(m==='links'?'on':'')+'" onclick="S.sub.mg=\'links\';render()">'+t('links')+'</button><button class="'+(m==='bk'?'on':'')+'" onclick="S.sub.mg=\'bk\';render()">'+t('backups')+'</button></div>';
  if(m==='bk')return h+vBackups()+'<button class="btn ghost block" onclick="logout()">'+t('logout')+'</button>';
  if(m==='sgs'){const gs=S.d.groups.slice().sort((a,b)=>(a.Service===b.Service?0:a.Service==='EN'?-1:1)||(a.Sort-b.Sort));
-  h+='<button class="btn block" style="margin:0 0 12px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t(sv)+'</div><div class="card"><div class="list">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="it" onclick="sgForm(\''+g.GroupID+'\')"><div class="main"><div class="t">'+esc(g.Name)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="s">'+esc(g.Leaders)+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div></div></div>').join('')+'</div></div>').join('');
+  h+='<button class="btn block" style="margin:0 0 12px" onclick="sgForm()">'+t('addSG')+'</button>'+['EN','CH'].map(sv=>'<div class="sec">'+t(sv)+'</div><div class="card"><div class="list">'+gs.filter(g=>g.Service===sv).map(g=>'<div class="it" onclick="sgForm(\''+g.GroupID+'\')"><div class="main"><div class="t">'+esc(g.Name)+tag(g.Service)+(String(g.Active).toUpperCase()==='FALSE'?' <span class="chip grey">'+t('inactive')+'</span>':'')+'</div><div class="sgl">'+esc(leadersTxt(g.Leaders))+(g.Location&&g.Location!==g.Name?' · '+esc(g.Location):'')+'</div></div></div>').join('')+'</div></div>').join('');
  }else{
   const L=S.d.links,row=(label,url,key)=>'<div class="it" style="cursor:default;display:block"><div class="t small">'+esc(label)+'</div><div class="tiny muted" style="word-break:break-all">'+esc(url)+'</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn ghost sm" onclick="copyTxt(\''+esc(url)+'\')">'+t('copy')+'</button><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(label+'\n'+url)+'">'+t('whatsapp')+'</a>'+(key?'<button class="btn ghost sm" onclick="regen(\''+key+'\',this)">'+t('newLink')+'</button>':'')+'</div></div>';
   const u=k=>base()+'?k='+k;
